@@ -1,0 +1,98 @@
+{
+  "context": {
+    "active": [
+      8,
+      16
+    ],
+    "batch_tokens": 512,
+    "chunk": 256,
+    "disk_direct": true,
+    "eager": false,
+    "engine": "vllm 0.33.0, lmcache 0.5.9, torch 2.14.0",
+    "experiment": "publication-admission-v2",
+    "files": {
+      "bailian/A-check.json": "392d6b905347786c19fbc44d6122c98a0a8376ca45db6f9bb40fb881f2e43da9",
+      "bailian/LICENSE.txt": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+      "bailian/NOTICE.txt": "ba79a2e6312254d7bf6f0558a23a8859b18470ef680ace6a5302e0f99876fd08",
+      "bailian/admission-sources.json": "b63c1afbf2ef47b8f5306141674e7c26cd2b71a33ddad1b02fffffd56c28aff2",
+      "bailian/sources.json": "ca35d1cba796a9971d599aa716ac0bb26f957d15ed1c66ec4bb6da44403ca2a5",
+      "confirm-protocol.json": "994aaaccd7c182a7e4af8e8e20189f4b234aca6f05c20dbc35ec591f2d33f69c",
+      "public-chat.json": "9baecbff8d17779f76b80cc6e60193c222d670bbc7d2cd2964af667fb1b7ed06",
+      "public-offer.json": "05879ad30b24ab8a008ff858ffdfe49216af58bcbbded0e3099ff82800f4199c"
+    },
+    "invariant": true,
+    "kv_bytes": 4294967296,
+    "l1_gib": 4,
+    "limit": "Same host monotonic clock. Method bounds are not disk latency. The earlier pilot used a different runner and logging. Compare limits within this study only.",
+    "long_ns": 1000000000,
+    "mapping": "injective-16-v1",
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "phase": "poll-smoke",
+    "question": "Count successful queries starting at least one second after publication returned. Split completed L2 loads and all jobs. Count contained scheduler calls at the assigned limit at both endpoints and matching connector checks.",
+    "rate": 0.421,
+    "revision": "5f7439c51ec248a0c585f7d90a41a6f57773b912",
+    "runner": 16,
+    "selection": "Diagnostic on the two highest scheduled output demand windows in the original A pilot. C8 vs C16 in both, T16 vs T8 only in test3. No pooling with independent windows.",
+    "slo": {
+      "tpot_ms": 45,
+      "ttft_ms": 1150
+    },
+    "snapshot_sha256": "6b81f6bf6fc779ddfc19293f6b817c131c5bc162cef23dfe794b7d170afcdb54",
+    "timeout_s": 900,
+    "tmpfs_logs": [
+      "vllm.log",
+      "requests.jsonl",
+      "mp.log",
+      "mp.jsonl"
+    ],
+    "warm_documents": 128,
+    "workload": "bailian-prefix-v1"
+  },
+  "groups": [
+    {
+      "argv": [
+        "-m",
+        "benchmark.bailian",
+        "--trace",
+        "A",
+        "--window",
+        "check",
+        "--arm",
+        "C",
+        "--rate",
+        "0.421",
+        "--active",
+        "8",
+        "--poll-clock"
+      ],
+      "id": "A-check-C8",
+      "retries": 0,
+      "samples": 32,
+      "stall_s": 1500,
+      "timeout_s": 2400
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.bailian",
+        "--trace",
+        "A",
+        "--window",
+        "check",
+        "--arm",
+        "C",
+        "--rate",
+        "0.421",
+        "--active",
+        "16",
+        "--poll-clock"
+      ],
+      "id": "A-check-C16",
+      "retries": 0,
+      "samples": 32,
+      "stall_s": 1500,
+      "timeout_s": 2400
+    }
+  ],
+  "min_free_gib": 65
+}

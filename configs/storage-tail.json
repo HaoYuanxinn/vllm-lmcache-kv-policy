@@ -1,0 +1,242 @@
+{
+  "context": {
+    "batch_tokens": 512,
+    "boundaries": "One adapter task can include many objects. Collect submission and completion by task. Device statistics bracket the call and include all IO on that disk. Keep unmatched volume visible.",
+    "chunk": 256,
+    "chunk_bytes": 14680064,
+    "default_read_bytes": 1610612736,
+    "eager": false,
+    "engine": "vllm 0.33.0, lmcache 0.5.9, torch 2.14.0",
+    "experiment": "read-tail-v1",
+    "invariant": true,
+    "kv_bytes": 4294967296,
+    "l1_gib": 4,
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "module": "1d7eb784f8d3d7624d34a170b7219d08b1fd8ea8f7238ec4f14dcd3d0c269871",
+    "phase": "storage-tail",
+    "primary": "Post-hoc hypothesis from storage-grid. TTFT strictly above 200 ms on 2-4 blocks. Report paired status changes. Require a positive baseline count, pooled count ratio <=2/3, fewer in at least five of six seeds and mean TTFT ratio <=1.05. Include the original P95 check separately. This cannot pass or revise the first trial nor authorize deployment.",
+    "question": "Does the lower frequency of TTFT above 200 ms on two to four blocks replicate on six untouched seeds?",
+    "read_cells": {
+      "C": 0,
+      "two": 2
+    },
+    "read_workers": 256,
+    "sample": "48 rounds within each seed. Randomize 2,3,4 blocks in each round and include 1,8,16 blocks in every third round. One generated token per request.",
+    "setup": "New isolated input pairs with C full loading under the default cap or the 28 MiB cap. Reverse order every seed. No policy change.",
+    "snapshot_sha256": "6b81f6bf6fc779ddfc19293f6b817c131c5bc162cef23dfe794b7d170afcdb54",
+    "source": "d11652fdac31bae90fa1b5b0159ccb1a8d53dd6f604d1cfdf0cecbe76d703461",
+    "source_grid": "6755d7920f2b416eea6251d7961435555bd2a9c4f9d5b80cde50dcf4bc2e0305",
+    "warm": [
+      2,
+      3,
+      4
+    ]
+  },
+  "groups": [
+    {
+      "argv": [
+        "-m",
+        "benchmark.depth",
+        "--stage",
+        "storage-tail",
+        "--seed",
+        "321017",
+        "--arm",
+        "C"
+      ],
+      "id": "C-321017",
+      "retries": 0,
+      "samples": 192,
+      "stall_s": 990,
+      "timeout_s": 2400
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.depth",
+        "--stage",
+        "storage-tail",
+        "--seed",
+        "321017",
+        "--arm",
+        "two"
+      ],
+      "id": "two-321017",
+      "retries": 0,
+      "samples": 192,
+      "stall_s": 990,
+      "timeout_s": 2400
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.depth",
+        "--stage",
+        "storage-tail",
+        "--seed",
+        "323027",
+        "--arm",
+        "two"
+      ],
+      "id": "two-323027",
+      "retries": 0,
+      "samples": 192,
+      "stall_s": 990,
+      "timeout_s": 2400
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.depth",
+        "--stage",
+        "storage-tail",
+        "--seed",
+        "323027",
+        "--arm",
+        "C"
+      ],
+      "id": "C-323027",
+      "retries": 0,
+      "samples": 192,
+      "stall_s": 990,
+      "timeout_s": 2400
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.depth",
+        "--stage",
+        "storage-tail",
+        "--seed",
+        "325033",
+        "--arm",
+        "C"
+      ],
+      "id": "C-325033",
+      "retries": 0,
+      "samples": 192,
+      "stall_s": 990,
+      "timeout_s": 2400
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.depth",
+        "--stage",
+        "storage-tail",
+        "--seed",
+        "325033",
+        "--arm",
+        "two"
+      ],
+      "id": "two-325033",
+      "retries": 0,
+      "samples": 192,
+      "stall_s": 990,
+      "timeout_s": 2400
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.depth",
+        "--stage",
+        "storage-tail",
+        "--seed",
+        "327041",
+        "--arm",
+        "two"
+      ],
+      "id": "two-327041",
+      "retries": 0,
+      "samples": 192,
+      "stall_s": 990,
+      "timeout_s": 2400
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.depth",
+        "--stage",
+        "storage-tail",
+        "--seed",
+        "327041",
+        "--arm",
+        "C"
+      ],
+      "id": "C-327041",
+      "retries": 0,
+      "samples": 192,
+      "stall_s": 990,
+      "timeout_s": 2400
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.depth",
+        "--stage",
+        "storage-tail",
+        "--seed",
+        "329053",
+        "--arm",
+        "C"
+      ],
+      "id": "C-329053",
+      "retries": 0,
+      "samples": 192,
+      "stall_s": 990,
+      "timeout_s": 2400
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.depth",
+        "--stage",
+        "storage-tail",
+        "--seed",
+        "329053",
+        "--arm",
+        "two"
+      ],
+      "id": "two-329053",
+      "retries": 0,
+      "samples": 192,
+      "stall_s": 990,
+      "timeout_s": 2400
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.depth",
+        "--stage",
+        "storage-tail",
+        "--seed",
+        "331061",
+        "--arm",
+        "two"
+      ],
+      "id": "two-331061",
+      "retries": 0,
+      "samples": 192,
+      "stall_s": 990,
+      "timeout_s": 2400
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.depth",
+        "--stage",
+        "storage-tail",
+        "--seed",
+        "331061",
+        "--arm",
+        "C"
+      ],
+      "id": "C-331061",
+      "retries": 0,
+      "samples": 192,
+      "stall_s": 990,
+      "timeout_s": 2400
+    }
+  ],
+  "min_free_gib": 65
+}

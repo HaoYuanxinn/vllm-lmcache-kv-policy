@@ -1,0 +1,74 @@
+{
+  "context": {
+    "phase": "real L1 hole probe, 32 output tokens",
+    "snapshot_sha256": "6b81f6bf6fc779ddfc19293f6b817c131c5bc162cef23dfe794b7d170afcdb54",
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "engine": "vllm 0.33.0, lmcache 0.5.9, torch 2.14.0",
+    "chunk": 256,
+    "kv_bytes": 1879048192,
+    "invariant": true
+  },
+  "min_free_gib": 35,
+  "groups": [
+    {
+      "id": "full",
+      "argv": [
+        "-m",
+        "benchmark.gaps",
+        "--mode",
+        "full",
+        "--seed",
+        "3021",
+        "--repeats",
+        "1",
+        "--tokens",
+        "32",
+        "--probe"
+      ],
+      "samples": 4,
+      "timeout_s": 2400,
+      "stall_s": 600,
+      "retries": 0
+    },
+    {
+      "id": "memory",
+      "argv": [
+        "-m",
+        "benchmark.gaps",
+        "--mode",
+        "memory",
+        "--seed",
+        "3021",
+        "--repeats",
+        "1",
+        "--tokens",
+        "32",
+        "--probe"
+      ],
+      "samples": 4,
+      "timeout_s": 2400,
+      "stall_s": 600,
+      "retries": 0
+    },
+    {
+      "id": "none",
+      "argv": [
+        "-m",
+        "benchmark.gaps",
+        "--mode",
+        "none",
+        "--seed",
+        "3021",
+        "--repeats",
+        "1",
+        "--tokens",
+        "32",
+        "--probe"
+      ],
+      "samples": 4,
+      "timeout_s": 2400,
+      "stall_s": 600,
+      "retries": 0
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "allow_none": false,
+  "best_original": "E",
+  "best_simple": "G",
+  "conditions": {
+    "eager": true,
+    "gpu": 0,
+    "gpu_bytes": 1879048192,
+    "invariant": true,
+    "l1_gib": 8
+  },
+  "doc_splits": {
+    "training": "62f3d7991e99b3f2bd08a10f3b392572db30465ea288bba54f0dc74efebb92e8",
+    "validation": "29e172963f287ff5607536f9b57a4c9d61d3d79237610ed3985d29c52f5fe89c"
+  },
+  "features": "ceil(log2) lengths, disk/extra cutoffs 1/8,1/4,1/2,1",
+  "inputs": {
+    "train01": "aff6580c5a2de70d23c9075a10ef1e41d772b337784d4a64dc79da741b5e264c",
+    "valid01": "75cd3f98173ba60828935939e85964775531c3719de7e59012d195861bbe2ceb"
+  },
+  "length_grid": [
+    {
+      "disagreements": 25,
+      "mean_ms": 393.32913656666665,
+      "mean_regret_ms": 88.33385985,
+      "memory": 0,
+      "n": 60,
+      "p95_ms": 1506.3277898000001,
+      "threshold": 1
+    },
+    {
+      "disagreements": 21,
+      "mean_ms": 391.44132,
+      "mean_regret_ms": 86.44604328333334,
+      "memory": 4,
+      "n": 60,
+      "p95_ms": 1506.3277898000001,
+      "threshold": 2
+    },
+    {
+      "disagreements": 21,
+      "mean_ms": 391.44132,
+      "mean_regret_ms": 86.44604328333334,
+      "memory": 4,
+      "n": 60,
+      "p95_ms": 1506.3277898000001,
+      "threshold": 4
+    },
+    {
+      "disagreements": 21,
+      "mean_ms": 391.93016511666667,
+      "mean_regret_ms": 86.9348884,
+      "memory": 12,
+      "n": 60,
+      "p95_ms": 1506.3277898000001,
+      "threshold": 8
+    },
+    {
+      "disagreements": 35,
+      "mean_ms": 485.6892426,
+      "mean_regret_ms": 180.69396588333333,
+      "memory": 60,
+      "n": 60,
+      "p95_ms": 893.6727005500001,
+      "threshold": 37
+    }
+  ],
+  "margin_grid": [
+    {
+      "disagreements": 1,
+      "margin_ms": 0.2,
+      "mean_ms": 306.4848502166667,
+      "mean_regret_ms": 1.4895735,
+      "memory": 24,
+      "n": 60,
+      "p95_ms": 889.9390268000001
+    },
+    {
+      "disagreements": 1,
+      "margin_ms": 0.5,
+      "mean_ms": 306.4848502166667,
+      "mean_regret_ms": 1.4895735,
+      "memory": 24,
+      "n": 60,
+      "p95_ms": 889.9390268000001
+    },
+    {
+      "disagreements": 1,
+      "margin_ms": 1.0,
+      "mean_ms": 306.4848502166667,
+      "mean_regret_ms": 1.4895735,
+      "memory": 24,
+      "n": 60,
+      "p95_ms": 889.9390268000001
+    },
+    {
+      "disagreements": 1,
+      "margin_ms": 2.0,
+      "mean_ms": 306.4848502166667,
+      "mean_regret_ms": 1.4895735,
+      "memory": 24,
+      "n": 60,
+      "p95_ms": 889.9390268000001
+    },
+    {
+      "disagreements": 1,
+      "margin_ms": 5.0,
+      "mean_ms": 306.4848502166667,
+      "mean_regret_ms": 1.4895735,
+      "memory": 24,
+      "n": 60,
+      "p95_ms": 889.9390268000001
+    }
+  ],
+  "margin_ms": 5.0,
+  "objective": "minimum paired validation mean TTFT in ms",
+  "schema": 1,
+  "simple": {
+    "C": {
+      "disagreements": 25,
+      "mean_ms": 393.32913656666665,
+      "mean_regret_ms": 88.33385985,
+      "memory": 0,
+      "n": 60,
+      "p95_ms": 1506.3277898000001
+    },
+    "D": {
+      "disagreements": 35,
+      "mean_ms": 485.6892426,
+      "mean_regret_ms": 180.69396588333333,
+      "memory": 60,
+      "n": 60,
+      "p95_ms": 893.6727005500001
+    },
+    "E": {
+      "disagreements": 21,
+      "mean_ms": 391.44132,
+      "mean_regret_ms": 86.44604328333334,
+      "memory": 4,
+      "n": 60,
+      "p95_ms": 1506.3277898000001
+    },
+    "G": {
+      "disagreements": 1,
+      "mean_ms": 306.4848502166667,
+      "mean_regret_ms": 1.4895735,
+      "memory": 24,
+      "n": 60,
+      "p95_ms": 889.9390268000001
+    }
+  },
+  "table_id": "c686e704a520cc58c6ce6299d94106b394aa99af7a92f613ef5da5af1bd25670",
+  "threshold": 2,
+  "train_n": 150,
+  "val_n": 60
+}

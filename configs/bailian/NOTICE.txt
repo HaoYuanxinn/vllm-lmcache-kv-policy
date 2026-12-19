@@ -1,0 +1,17 @@
+Data attribution and changes
+
+Qwen-Bailian Anonymous Dataset, alibaba-edu
+https://github.com/alibaba-edu/qwen-bailian-usagetraces-anon/tree/5f7439c51ec248a0c585f7d90a41a6f57773b912
+Upstream data license: Apache License, Version 2.0. See LICENSE.txt.
+
+This project takes disjoint windows of qwen_traceA_blksz_16.jsonl and
+qwen_traceB_blksz_16.jsonl. The derived records retain only line numbers,
+relative arrival times converted to nanoseconds, token lengths and anonymous
+block IDs. The filtering, sampling and column changes are implemented in
+ops/prepare_bailian.py. The benchmark uses synthetic token IDs. The measured
+results are from this project and do not represent the original service.
+
+Dataset reference:
+Jiahao Wang et al., KVCache Cache in the Wild: Characterizing and Optimizing
+KVCache Cache at a Large Cloud Provider, USENIX ATC 2025.
+https://www.usenix.org/conference/atc25/presentation/wang-jiahao

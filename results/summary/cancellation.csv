@@ -1,0 +1,3 @@
+connector,locked_after_lookup,locked_after_cancel,locked_after_completion,cached_tokens,output_token_ids
+stock,31,31,31,7936,65577 19403 99590 3837 107485 104282 8997 106039
+guarded,31,31,0,7936,65577 19403 99590 3837 107485 104282 8997 106039

@@ -1,0 +1,22 @@
+{
+  "context": {"purpose": "disconnect and retry drill only, no GPU"},
+  "min_free_gib": 2,
+  "groups": [
+    {
+      "id": "retry",
+      "argv": ["-m", "ops.drill", "--fail-first", "--samples", "8", "--delay", "2"],
+      "samples": 8,
+      "timeout_s": 45,
+      "stall_s": 12,
+      "retries": 1
+    },
+    {
+      "id": "next",
+      "argv": ["-m", "ops.drill", "--samples", "10", "--delay", "4"],
+      "samples": 10,
+      "timeout_s": 80,
+      "stall_s": 16,
+      "retries": 0
+    }
+  ]
+}

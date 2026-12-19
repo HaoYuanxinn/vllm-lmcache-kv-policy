@@ -1,0 +1,76 @@
+{
+  "batch_tokens": 512,
+  "diagnostic_only": true,
+  "gpu_bytes": 4294967296,
+  "groups": [
+    {
+      "arm": "C",
+      "name": "C-257017-wide",
+      "seed": 257017,
+      "timeout_s": 15.0
+    },
+    {
+      "arm": "T",
+      "name": "T-257017-tight",
+      "seed": 257017,
+      "timeout_s": 1.5
+    },
+    {
+      "arm": "C",
+      "name": "C-257017-tight",
+      "seed": 257017,
+      "timeout_s": 1.5
+    },
+    {
+      "arm": "T",
+      "name": "T-257017-wide",
+      "seed": 257017,
+      "timeout_s": 15.0
+    },
+    {
+      "arm": "T",
+      "name": "T-259013-wide",
+      "seed": 259013,
+      "timeout_s": 15.0
+    },
+    {
+      "arm": "C",
+      "name": "C-259013-tight",
+      "seed": 259013,
+      "timeout_s": 1.5
+    },
+    {
+      "arm": "T",
+      "name": "T-259013-tight",
+      "seed": 259013,
+      "timeout_s": 1.5
+    },
+    {
+      "arm": "C",
+      "name": "C-259013-wide",
+      "seed": 259013,
+      "timeout_s": 15.0
+    }
+  ],
+  "l1_gib": 4,
+  "limits": "One isolated service per group. Do not issue regular success receipts or estimate production failure rates.",
+  "n": 96,
+  "profile": "branches",
+  "protocol": {
+    "tpot_ms": 45,
+    "ttft_ms": 1150
+  },
+  "question": "Do we keep the scheduled denominator and recover an exact response after timeouts?",
+  "rate": 2.032,
+  "recovery": "Check three scheduler idle samples and MP drainage. Repeat the first failed input in arrival order, or the first timed input if none failed. Check partial token IDs against a complete wide-window response when available.",
+  "schema": 2,
+  "source": "994aaaccd7c182a7e4af8e8e20189f4b234aca6f05c20dbc35ec591f2d33f69c",
+  "timing": "Count every scheduled arrival through last completion or error. Use aiohttp total timeout; actual expiry can differ. Include no recovery in timing.",
+  "tmpfs_logs": [
+    "vllm.log",
+    "requests.jsonl",
+    "mp.log",
+    "mp.jsonl",
+    "diagnostic.jsonl"
+  ]
+}

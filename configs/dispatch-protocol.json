@@ -1,0 +1,37 @@
+{
+  "arms": [
+    "C",
+    "F",
+    "G"
+  ],
+  "bootstrap": {
+    "block_size": 50,
+    "draws": 2000,
+    "seed": 31261
+  },
+  "context": "follow-up after high send lag in primary C and E",
+  "effect": "Inspect >50 ms late sends. Repeat the original joint test on all worker arms.",
+  "fixed_load": 80,
+  "inline_control": {
+    "arm": "C",
+    "seed": 18791
+  },
+  "late_ms": 50,
+  "limitation": "Same prompts, later run. One inline timing diagnostic, no new independent seeds.",
+  "main_sha256": "b77c178e7d15af9fa5efc4c963d848fb142f40619a42105763a2eccdf5b72535",
+  "ordered_completion_period": 25,
+  "primary": {
+    "compare": [
+      "C",
+      "G"
+    ],
+    "decision": "both paired bootstrap lower 95% bounds for reference minus F > 0",
+    "load": 80,
+    "max_errors": 0,
+    "max_tpot_p95_ratio": 1.1,
+    "metric": "TTFT P95",
+    "min_goodput_ratio": 0.95
+  },
+  "schema": 1,
+  "timing": "submit before writing. Span includes durable progress update and logging."
+}

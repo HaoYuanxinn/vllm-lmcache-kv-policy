@@ -1,0 +1,88 @@
+{
+  "context": {
+    "chunk": 256,
+    "disk_direct": true,
+    "eager": false,
+    "engine": "vllm 0.33.0, lmcache 0.5.9, torch 2.14.0",
+    "invariant": true,
+    "kv_bytes": 4294967296,
+    "l1_gib": 8,
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "phase": "independent closed-loop calibration",
+    "snapshot_sha256": "6b81f6bf6fc779ddfc19293f6b817c131c5bc162cef23dfe794b7d170afcdb54",
+    "warm_documents": 64,
+    "workload": "qa-v1"
+  },
+  "groups": [
+    {
+      "argv": [
+        "-m",
+        "benchmark.mixed",
+        "--arm",
+        "C",
+        "--seed",
+        "15370",
+        "--count",
+        "160",
+        "--gpu-bytes",
+        "4294967296",
+        "--l1-gib",
+        "8",
+        "--concurrency",
+        "4"
+      ],
+      "id": "C-15370-k4",
+      "retries": 0,
+      "samples": 160,
+      "stall_s": 960,
+      "timeout_s": 2400
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.mixed",
+        "--arm",
+        "C",
+        "--seed",
+        "15370",
+        "--count",
+        "160",
+        "--gpu-bytes",
+        "4294967296",
+        "--l1-gib",
+        "8",
+        "--concurrency",
+        "1"
+      ],
+      "id": "C-15370-k1",
+      "retries": 0,
+      "samples": 160,
+      "stall_s": 960,
+      "timeout_s": 2400
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.mixed",
+        "--arm",
+        "C",
+        "--seed",
+        "15370",
+        "--count",
+        "160",
+        "--gpu-bytes",
+        "4294967296",
+        "--l1-gib",
+        "8",
+        "--concurrency",
+        "8"
+      ],
+      "id": "C-15370-k8",
+      "retries": 0,
+      "samples": 160,
+      "stall_s": 960,
+      "timeout_s": 2400
+    }
+  ],
+  "min_free_gib": 65
+}

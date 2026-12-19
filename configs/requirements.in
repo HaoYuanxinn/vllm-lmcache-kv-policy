@@ -1,0 +1,4 @@
+lmcache==0.5.9
+vllm==0.33.0
+torch==2.14.0
+cuda-toolkit[nvcc]==13.0.3.0

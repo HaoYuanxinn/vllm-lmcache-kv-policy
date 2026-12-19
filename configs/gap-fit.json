@@ -1,0 +1,907 @@
+{
+  "context": {
+    "budget": 512,
+    "chunk": 256,
+    "designs": {
+      "gap-check": [
+        {
+          "blocks": 1,
+          "missing": 1,
+          "positions": [
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "blocks": 2,
+          "missing": 1,
+          "positions": [
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "blocks": 2,
+          "missing": 2,
+          "positions": [
+            0,
+            1
+          ],
+          "retained": 0
+        },
+        {
+          "blocks": 3,
+          "missing": 1,
+          "positions": [
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "blocks": 3,
+          "missing": 2,
+          "positions": [
+            0,
+            1
+          ],
+          "retained": 0
+        },
+        {
+          "blocks": 3,
+          "missing": 3,
+          "positions": [
+            0,
+            1,
+            2
+          ],
+          "retained": 0
+        },
+        {
+          "blocks": 4,
+          "missing": 1,
+          "positions": [
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "blocks": 4,
+          "missing": 2,
+          "positions": [
+            0,
+            1
+          ],
+          "retained": 0
+        },
+        {
+          "blocks": 4,
+          "missing": 3,
+          "positions": [
+            0,
+            1,
+            2
+          ],
+          "retained": 0
+        },
+        {
+          "blocks": 4,
+          "missing": 4,
+          "positions": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "retained": 0
+        },
+        {
+          "blocks": 2,
+          "missing": 1,
+          "positions": [
+            1
+          ],
+          "retained": 1
+        },
+        {
+          "blocks": 3,
+          "missing": 1,
+          "positions": [
+            1
+          ],
+          "retained": 1
+        },
+        {
+          "blocks": 3,
+          "missing": 2,
+          "positions": [
+            1,
+            2
+          ],
+          "retained": 1
+        },
+        {
+          "blocks": 4,
+          "missing": 1,
+          "positions": [
+            1
+          ],
+          "retained": 1
+        },
+        {
+          "blocks": 4,
+          "missing": 2,
+          "positions": [
+            1,
+            2
+          ],
+          "retained": 1
+        },
+        {
+          "blocks": 4,
+          "missing": 3,
+          "positions": [
+            1,
+            2,
+            3
+          ],
+          "retained": 1
+        },
+        {
+          "blocks": 5,
+          "missing": 1,
+          "positions": [
+            1
+          ],
+          "retained": 1
+        },
+        {
+          "blocks": 5,
+          "missing": 2,
+          "positions": [
+            1,
+            2
+          ],
+          "retained": 1
+        },
+        {
+          "blocks": 5,
+          "missing": 3,
+          "positions": [
+            1,
+            2,
+            3
+          ],
+          "retained": 1
+        },
+        {
+          "blocks": 5,
+          "missing": 4,
+          "positions": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "retained": 1
+        },
+        {
+          "blocks": 5,
+          "missing": 1,
+          "positions": [
+            4
+          ],
+          "retained": 4
+        },
+        {
+          "blocks": 6,
+          "missing": 1,
+          "positions": [
+            4
+          ],
+          "retained": 4
+        },
+        {
+          "blocks": 6,
+          "missing": 2,
+          "positions": [
+            4,
+            5
+          ],
+          "retained": 4
+        },
+        {
+          "blocks": 7,
+          "missing": 1,
+          "positions": [
+            4
+          ],
+          "retained": 4
+        },
+        {
+          "blocks": 7,
+          "missing": 2,
+          "positions": [
+            4,
+            5
+          ],
+          "retained": 4
+        },
+        {
+          "blocks": 7,
+          "missing": 3,
+          "positions": [
+            4,
+            5,
+            6
+          ],
+          "retained": 4
+        },
+        {
+          "blocks": 8,
+          "missing": 1,
+          "positions": [
+            4
+          ],
+          "retained": 4
+        },
+        {
+          "blocks": 8,
+          "missing": 2,
+          "positions": [
+            4,
+            5
+          ],
+          "retained": 4
+        },
+        {
+          "blocks": 8,
+          "missing": 3,
+          "positions": [
+            4,
+            5,
+            6
+          ],
+          "retained": 4
+        },
+        {
+          "blocks": 8,
+          "missing": 4,
+          "positions": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "retained": 4
+        },
+        {
+          "blocks": 5,
+          "missing": 5,
+          "positions": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "retained": 0
+        },
+        {
+          "blocks": 6,
+          "missing": 6,
+          "positions": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "retained": 0
+        },
+        {
+          "blocks": 3,
+          "missing": 2,
+          "positions": [
+            0,
+            2
+          ],
+          "retained": 0
+        },
+        {
+          "blocks": 4,
+          "missing": 2,
+          "positions": [
+            0,
+            3
+          ],
+          "retained": 0
+        },
+        {
+          "blocks": 4,
+          "missing": 3,
+          "positions": [
+            0,
+            1,
+            3
+          ],
+          "retained": 0
+        },
+        {
+          "blocks": 4,
+          "missing": 2,
+          "positions": [
+            1,
+            3
+          ],
+          "retained": 1
+        },
+        {
+          "blocks": 5,
+          "missing": 2,
+          "positions": [
+            1,
+            4
+          ],
+          "retained": 1
+        },
+        {
+          "blocks": 5,
+          "missing": 3,
+          "positions": [
+            1,
+            2,
+            4
+          ],
+          "retained": 1
+        },
+        {
+          "blocks": 7,
+          "missing": 2,
+          "positions": [
+            4,
+            6
+          ],
+          "retained": 4
+        },
+        {
+          "blocks": 8,
+          "missing": 2,
+          "positions": [
+            4,
+            7
+          ],
+          "retained": 4
+        },
+        {
+          "blocks": 8,
+          "missing": 3,
+          "positions": [
+            4,
+            5,
+            7
+          ],
+          "retained": 4
+        },
+        {
+          "blocks": 4,
+          "missing": 2,
+          "positions": [
+            2,
+            3
+          ],
+          "retained": 2
+        },
+        {
+          "blocks": 6,
+          "missing": 1,
+          "positions": [
+            2
+          ],
+          "retained": 2
+        },
+        {
+          "blocks": 6,
+          "missing": 4,
+          "positions": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "retained": 2
+        }
+      ],
+      "gap-fit": [
+        {
+          "blocks": 1,
+          "missing": 1,
+          "positions": [
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "blocks": 2,
+          "missing": 1,
+          "positions": [
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "blocks": 2,
+          "missing": 2,
+          "positions": [
+            0,
+            1
+          ],
+          "retained": 0
+        },
+        {
+          "blocks": 3,
+          "missing": 1,
+          "positions": [
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "blocks": 3,
+          "missing": 2,
+          "positions": [
+            0,
+            1
+          ],
+          "retained": 0
+        },
+        {
+          "blocks": 3,
+          "missing": 3,
+          "positions": [
+            0,
+            1,
+            2
+          ],
+          "retained": 0
+        },
+        {
+          "blocks": 4,
+          "missing": 1,
+          "positions": [
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "blocks": 4,
+          "missing": 2,
+          "positions": [
+            0,
+            1
+          ],
+          "retained": 0
+        },
+        {
+          "blocks": 4,
+          "missing": 3,
+          "positions": [
+            0,
+            1,
+            2
+          ],
+          "retained": 0
+        },
+        {
+          "blocks": 4,
+          "missing": 4,
+          "positions": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "retained": 0
+        },
+        {
+          "blocks": 2,
+          "missing": 1,
+          "positions": [
+            1
+          ],
+          "retained": 1
+        },
+        {
+          "blocks": 3,
+          "missing": 1,
+          "positions": [
+            1
+          ],
+          "retained": 1
+        },
+        {
+          "blocks": 3,
+          "missing": 2,
+          "positions": [
+            1,
+            2
+          ],
+          "retained": 1
+        },
+        {
+          "blocks": 4,
+          "missing": 1,
+          "positions": [
+            1
+          ],
+          "retained": 1
+        },
+        {
+          "blocks": 4,
+          "missing": 2,
+          "positions": [
+            1,
+            2
+          ],
+          "retained": 1
+        },
+        {
+          "blocks": 4,
+          "missing": 3,
+          "positions": [
+            1,
+            2,
+            3
+          ],
+          "retained": 1
+        },
+        {
+          "blocks": 5,
+          "missing": 1,
+          "positions": [
+            1
+          ],
+          "retained": 1
+        },
+        {
+          "blocks": 5,
+          "missing": 2,
+          "positions": [
+            1,
+            2
+          ],
+          "retained": 1
+        },
+        {
+          "blocks": 5,
+          "missing": 3,
+          "positions": [
+            1,
+            2,
+            3
+          ],
+          "retained": 1
+        },
+        {
+          "blocks": 5,
+          "missing": 4,
+          "positions": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "retained": 1
+        },
+        {
+          "blocks": 5,
+          "missing": 1,
+          "positions": [
+            4
+          ],
+          "retained": 4
+        },
+        {
+          "blocks": 6,
+          "missing": 1,
+          "positions": [
+            4
+          ],
+          "retained": 4
+        },
+        {
+          "blocks": 6,
+          "missing": 2,
+          "positions": [
+            4,
+            5
+          ],
+          "retained": 4
+        },
+        {
+          "blocks": 7,
+          "missing": 1,
+          "positions": [
+            4
+          ],
+          "retained": 4
+        },
+        {
+          "blocks": 7,
+          "missing": 2,
+          "positions": [
+            4,
+            5
+          ],
+          "retained": 4
+        },
+        {
+          "blocks": 7,
+          "missing": 3,
+          "positions": [
+            4,
+            5,
+            6
+          ],
+          "retained": 4
+        },
+        {
+          "blocks": 8,
+          "missing": 1,
+          "positions": [
+            4
+          ],
+          "retained": 4
+        },
+        {
+          "blocks": 8,
+          "missing": 2,
+          "positions": [
+            4,
+            5
+          ],
+          "retained": 4
+        },
+        {
+          "blocks": 8,
+          "missing": 3,
+          "positions": [
+            4,
+            5,
+            6
+          ],
+          "retained": 4
+        },
+        {
+          "blocks": 8,
+          "missing": 4,
+          "positions": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "retained": 4
+        },
+        {
+          "blocks": 5,
+          "missing": 5,
+          "positions": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "retained": 0
+        },
+        {
+          "blocks": 6,
+          "missing": 6,
+          "positions": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "retained": 0
+        }
+      ]
+    },
+    "eager": false,
+    "engine": "vllm 0.33.0, lmcache 0.5.9, torch 2.14.0",
+    "experiment": "exact-short-v1",
+    "invariant": true,
+    "kv_bytes": 4294967296,
+    "l1_gib": 4,
+    "margin_ms": 5.0,
+    "max_extra": 4,
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "orders": {
+      "gap-check": [
+        "CTUD",
+        "TDCU",
+        "DUTC",
+        "UCDT"
+      ],
+      "gap-fit": [
+        "CD",
+        "DC",
+        "DC",
+        "CD"
+      ]
+    },
+    "original_table": "3d1dc62e52e2bbc8cbea800e3cd8658747c0f028520ff0e9dadf1f09fabf9c20",
+    "output": {
+      "gap-check": 16,
+      "gap-fit": 1
+    },
+    "phase": "gap-fit",
+    "question": "At matched incremental prefix length does the disk cell count change which path wins?",
+    "ratio_model": "abf537b940493a32d3e6e98a68a41df65ee8af76412357b4bd9d061599fbab5e",
+    "repeats": {
+      "gap-check": 2,
+      "gap-fit": 4
+    },
+    "selection": "1802403fcee00eeb1c1b5ec0cdaf74e16ea0f82ce3f36f7fd3750ab165424fa0",
+    "snapshot_sha256": "6b81f6bf6fc779ddfc19293f6b817c131c5bc162cef23dfe794b7d170afcdb54",
+    "splits": {
+      "gap-check": [
+        211049,
+        213023,
+        215041,
+        217033
+      ],
+      "gap-fit": [
+        201037,
+        203053,
+        205019,
+        207029
+      ]
+    },
+    "testing": "Independent gap-check. Report direct C/T/U timings and paired replay on forced C/D. Separate contiguous, displaced last hole, unseen counts and long controls. Include bounded all-disk, G, S, T, capacity-capped linear ratio and U. Demand lower direct mean TTFT for U vs T on supported short counts for all seeds and lower pooled forced replay mean than each simple bounded rule to claim isolated incremental value. Always show disk reads. No promotion from isolated pairs.",
+    "training": "Only C-D pairs on gap-fit. Group by exact searched/memory/full/disk. Decline disk if extra<=4, each of four seeds has four pairs and every seed median TTFT(C)-TTFT(D)>5 ms. Keep full if unknown. Use no holdout measurements.",
+    "warm": 3
+  },
+  "groups": [
+    {
+      "argv": [
+        "-m",
+        "benchmark.frontier",
+        "--stage",
+        "gap-fit",
+        "--arm",
+        "C",
+        "--seed",
+        "201037"
+      ],
+      "id": "C-201037",
+      "retries": 0,
+      "samples": 128,
+      "stall_s": 990,
+      "timeout_s": 2400
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.frontier",
+        "--stage",
+        "gap-fit",
+        "--arm",
+        "D",
+        "--seed",
+        "201037"
+      ],
+      "id": "D-201037",
+      "retries": 0,
+      "samples": 128,
+      "stall_s": 990,
+      "timeout_s": 2400
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.frontier",
+        "--stage",
+        "gap-fit",
+        "--arm",
+        "D",
+        "--seed",
+        "203053"
+      ],
+      "id": "D-203053",
+      "retries": 0,
+      "samples": 128,
+      "stall_s": 990,
+      "timeout_s": 2400
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.frontier",
+        "--stage",
+        "gap-fit",
+        "--arm",
+        "C",
+        "--seed",
+        "203053"
+      ],
+      "id": "C-203053",
+      "retries": 0,
+      "samples": 128,
+      "stall_s": 990,
+      "timeout_s": 2400
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.frontier",
+        "--stage",
+        "gap-fit",
+        "--arm",
+        "D",
+        "--seed",
+        "205019"
+      ],
+      "id": "D-205019",
+      "retries": 0,
+      "samples": 128,
+      "stall_s": 990,
+      "timeout_s": 2400
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.frontier",
+        "--stage",
+        "gap-fit",
+        "--arm",
+        "C",
+        "--seed",
+        "205019"
+      ],
+      "id": "C-205019",
+      "retries": 0,
+      "samples": 128,
+      "stall_s": 990,
+      "timeout_s": 2400
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.frontier",
+        "--stage",
+        "gap-fit",
+        "--arm",
+        "C",
+        "--seed",
+        "207029"
+      ],
+      "id": "C-207029",
+      "retries": 0,
+      "samples": 128,
+      "stall_s": 990,
+      "timeout_s": 2400
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.frontier",
+        "--stage",
+        "gap-fit",
+        "--arm",
+        "D",
+        "--seed",
+        "207029"
+      ],
+      "id": "D-207029",
+      "retries": 0,
+      "samples": 128,
+      "stall_s": 990,
+      "timeout_s": 2400
+    }
+  ],
+  "min_free_gib": 65
+}

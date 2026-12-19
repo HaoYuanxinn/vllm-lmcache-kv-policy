@@ -1,0 +1,162 @@
+{
+  "context": {
+    "batch_tokens": 512,
+    "chunk": 256,
+    "disk_direct": true,
+    "eager": false,
+    "engine": "vllm 0.33.0, lmcache 0.5.9, torch 2.14.0",
+    "experiment": "contention-v1",
+    "filler_blocks": 24,
+    "fillers": 16,
+    "guard": {
+      "max_errors": 0,
+      "max_read_ratio": 0.9,
+      "max_tpot_p95_ratio": 1.1,
+      "max_ttft_p95_ratio": 1.1,
+      "min_goodput_ratio": 0.95
+    },
+    "invariant": true,
+    "kv_bytes": 4294967296,
+    "l1_gib": 4,
+    "layouts": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        32
+      ],
+      [
+        0,
+        255
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        32
+      ],
+      [
+        1,
+        255
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        32
+      ],
+      [
+        2,
+        255
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        32
+      ],
+      [
+        3,
+        255
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        32
+      ],
+      [
+        4,
+        255
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        5,
+        32
+      ],
+      [
+        5,
+        255
+      ]
+    ],
+    "mechanism": "Match the three single-block opportunities by input and output. Count exact predicted vs observed step differences E-C. Publish coverage and disagreements. Keep all unmatched requests in service metrics.",
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "phase": "Concurrent one-block step diagnostic",
+    "question": "Can one extra block still predict the difference in prefill steps when competing for a shared budget? All six orders of C,E,V. Use client event capture and the same diagnostic scheduler for every arm.",
+    "rate": 2.032,
+    "repeats": 1,
+    "scheduler": "profiling.step_trace.DiagnosticScheduler",
+    "selection": "1802403fcee00eeb1c1b5ec0cdaf74e16ea0f82ce3f36f7fd3750ab165424fa0",
+    "service": "Report V mean TTFT below E in each seed, the original pooled service criteria relative to C, and V lower strictly above C upper at 100 ms in every seed. Track E separately. No policy promotion, tuning or public selection based on this synthetic diagnostic.",
+    "slo": {
+      "tpot_ms": 45,
+      "ttft_ms": 1150
+    },
+    "snapshot_sha256": "6b81f6bf6fc779ddfc19293f6b817c131c5bc162cef23dfe794b7d170afcdb54",
+    "source": "994aaaccd7c182a7e4af8e8e20189f4b234aca6f05c20dbc35ec591f2d33f69c",
+    "stage": "contention-smoke",
+    "warm_documents": 34,
+    "workload": "one-block-pressure-v1"
+  },
+  "groups": [
+    {
+      "argv": [
+        "-m",
+        "benchmark.contention",
+        "--seed",
+        "301003",
+        "--arm",
+        "C"
+      ],
+      "id": "C-301003",
+      "retries": 0,
+      "samples": 18,
+      "stall_s": 960,
+      "timeout_s": 2400
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.contention",
+        "--seed",
+        "301003",
+        "--arm",
+        "E"
+      ],
+      "id": "E-301003",
+      "retries": 0,
+      "samples": 18,
+      "stall_s": 960,
+      "timeout_s": 2400
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.contention",
+        "--seed",
+        "301003",
+        "--arm",
+        "V"
+      ],
+      "id": "V-301003",
+      "retries": 0,
+      "samples": 18,
+      "stall_s": 960,
+      "timeout_s": 2400
+    }
+  ],
+  "min_free_gib": 65
+}

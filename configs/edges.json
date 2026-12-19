@@ -1,0 +1,72 @@
+{
+  "context": {
+    "chunk": 256,
+    "disk_direct": true,
+    "eager": false,
+    "engine": "vllm 0.33.0, lmcache 0.5.9, torch 2.14.0",
+    "invariant": true,
+    "kv_bytes": 4294967296,
+    "l1_gib": 8,
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "phase": "boundary, shared prefix and cancellation",
+    "selection": "1802403fcee00eeb1c1b5ec0cdaf74e16ea0f82ce3f36f7fd3750ab165424fa0",
+    "snapshot_sha256": "6b81f6bf6fc779ddfc19293f6b817c131c5bc162cef23dfe794b7d170afcdb54",
+    "warm_documents": 64,
+    "workload": "qa-v1"
+  },
+  "groups": [
+    {
+      "argv": [
+        "-m",
+        "benchmark.edges",
+        "--arm",
+        "A"
+      ],
+      "id": "A",
+      "retries": 0,
+      "samples": 20,
+      "stall_s": 960,
+      "timeout_s": 1200
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.edges",
+        "--arm",
+        "C"
+      ],
+      "id": "C",
+      "retries": 0,
+      "samples": 20,
+      "stall_s": 960,
+      "timeout_s": 1200
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.edges",
+        "--arm",
+        "F"
+      ],
+      "id": "F",
+      "retries": 0,
+      "samples": 20,
+      "stall_s": 960,
+      "timeout_s": 1200
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.edges",
+        "--arm",
+        "G"
+      ],
+      "id": "G",
+      "retries": 0,
+      "samples": 20,
+      "stall_s": 960,
+      "timeout_s": 1200
+    }
+  ],
+  "min_free_gib": 65
+}

@@ -1,0 +1,46 @@
+{
+  "comparison": "Exploratory storage savings with point guardrails versus WC. WS and WF face the same guardrails.",
+  "enter_at_most": 2,
+  "exit_at_least": 4,
+  "expiry_ms": 300,
+  "max_errors": 0,
+  "max_read_ratio": 0.9,
+  "max_tpot_p95_ratio": 1.1,
+  "max_ttft_p95_ratio": 1.1,
+  "min_goodput_ratio": 0.95,
+  "min_snapshot_coverage": 0.95,
+  "modes": {
+    "WC": "observe_full",
+    "WF": "observe_cost",
+    "WQ": "observe_load",
+    "WS": "observe_short"
+  },
+  "n": 500,
+  "orders": [
+    "CFQS",
+    "SQFC",
+    "FSCQ"
+  ],
+  "paired_bootstrap": {
+    "block_size": 50,
+    "draws": 2000,
+    "seed": 94619
+  },
+  "poll_ms": 100,
+  "rate": 2.032,
+  "reference": "0c8f56f0fce5d3951ba45f6d36bd2685f6c97580f3143d564a7705de7f2b6642",
+  "schema": 1,
+  "seeds": [
+    79337,
+    83639,
+    88379
+  ],
+  "selection": "1802403fcee00eeb1c1b5ec0cdaf74e16ea0f82ce3f36f7fd3750ab165424fa0",
+  "short_limit": 4,
+  "slo": {
+    "tpot_ms": 45,
+    "ttft_ms": 1150
+  },
+  "table": "3d1dc62e52e2bbc8cbea800e3cd8658747c0f028520ff0e9dadf1f09fabf9c20",
+  "wait_requires_full": true
+}

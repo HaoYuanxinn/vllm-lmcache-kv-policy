@@ -1,0 +1,117 @@
+{
+  "context": {
+    "chunk": 256,
+    "engine": "vllm 0.33.0, lmcache 0.5.9, torch 2.14.0",
+    "invariant": true,
+    "kv_bytes": 1879048192,
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "phase": "unseen documents, real deployment of frozen selectors",
+    "selection": "1802403fcee00eeb1c1b5ec0cdaf74e16ea0f82ce3f36f7fd3750ab165424fa0",
+    "snapshot_sha256": "6b81f6bf6fc779ddfc19293f6b817c131c5bc162cef23dfe794b7d170afcdb54",
+    "table": "3d1dc62e52e2bbc8cbea800e3cd8658747c0f028520ff0e9dadf1f09fabf9c20"
+  },
+  "groups": [
+    {
+      "argv": [
+        "-m",
+        "benchmark.gaps",
+        "--mode",
+        "cost",
+        "--seed",
+        "8861",
+        "--repeats",
+        "4",
+        "--tokens",
+        "32",
+        "--table",
+        "configs/cost.json",
+        "--margin-ms",
+        "5.0"
+      ],
+      "id": "cost",
+      "retries": 0,
+      "samples": 60,
+      "stall_s": 600,
+      "timeout_s": 2700
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.gaps",
+        "--mode",
+        "full",
+        "--seed",
+        "8861",
+        "--repeats",
+        "4",
+        "--tokens",
+        "32"
+      ],
+      "id": "full",
+      "retries": 0,
+      "samples": 60,
+      "stall_s": 600,
+      "timeout_s": 2700
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.gaps",
+        "--mode",
+        "threshold",
+        "--seed",
+        "8861",
+        "--repeats",
+        "4",
+        "--tokens",
+        "32",
+        "--threshold",
+        "2"
+      ],
+      "id": "threshold",
+      "retries": 0,
+      "samples": 60,
+      "stall_s": 600,
+      "timeout_s": 2700
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.gaps",
+        "--mode",
+        "memory",
+        "--seed",
+        "8861",
+        "--repeats",
+        "4",
+        "--tokens",
+        "32"
+      ],
+      "id": "memory",
+      "retries": 0,
+      "samples": 60,
+      "stall_s": 600,
+      "timeout_s": 2700
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.gaps",
+        "--mode",
+        "bridge",
+        "--seed",
+        "8861",
+        "--repeats",
+        "4",
+        "--tokens",
+        "32"
+      ],
+      "id": "bridge",
+      "retries": 0,
+      "samples": 60,
+      "stall_s": 600,
+      "timeout_s": 2700
+    }
+  ],
+  "min_free_gib": 75
+}

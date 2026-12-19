@@ -1,0 +1,163 @@
+{
+  "context": {
+    "budgets": [
+      512,
+      768
+    ],
+    "chunk": 256,
+    "eager": false,
+    "engine": "vllm 0.33.0, lmcache 0.5.9, torch 2.14.0",
+    "experiment": "quantum-v1",
+    "invariant": true,
+    "kv_bytes": 4294967296,
+    "l1_gib": 4,
+    "layouts": [
+      [
+        1,
+        32
+      ],
+      [
+        1,
+        255
+      ],
+      [
+        1,
+        257
+      ],
+      [
+        1,
+        513
+      ],
+      [
+        1,
+        800
+      ],
+      [
+        2,
+        32
+      ],
+      [
+        2,
+        255
+      ],
+      [
+        2,
+        257
+      ],
+      [
+        2,
+        513
+      ],
+      [
+        2,
+        800
+      ]
+    ],
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "phase": "quantum-smoke",
+    "question": "Does exactly one extra 256-token block hurt when it adds a prefill call? Move the budget and vary the suffix independently of the cached prefix.",
+    "repeats": 1,
+    "reporting": "Preserve every cell, including prediction errors. Compare live forced C,D, then replay E=2,T=5 and V on the same pairs. Primary domain: 512 budget with one or two extra blocks, balanced across all suffix lengths. Report separate median gains and per-seed means. For follow-up require exact predicted step differences and lower mean V TTFT than E on this domain for every seed. 768 is a mechanism control only. No comparison in this isolated trace changes the service default.",
+    "rule": "V predicts a spill iff floor((searched-memory)/slots) exceeds floor((searched-full)/slots). Slots=budget/256. Keep full for spills, bridges and more than four extra cells. No exact remainder or observed schedule used at decision time.",
+    "seeds": [
+      235031
+    ],
+    "selection": "1802403fcee00eeb1c1b5ec0cdaf74e16ea0f82ce3f36f7fd3750ab165424fa0",
+    "snapshot_sha256": "6b81f6bf6fc779ddfc19293f6b817c131c5bc162cef23dfe794b7d170afcdb54",
+    "source": "d11652fdac31bae90fa1b5b0159ccb1a8d53dd6f604d1cfdf0cecbe76d703461",
+    "target": "One output. Cold GPU, all n eligible cells on disk and a variable nonempty uncached suffix.",
+    "warm": [
+      [
+        1,
+        32
+      ],
+      [
+        2,
+        288
+      ],
+      [
+        4,
+        255
+      ]
+    ]
+  },
+  "groups": [
+    {
+      "argv": [
+        "-m",
+        "benchmark.quanta",
+        "--stage",
+        "quantum-smoke",
+        "--seed",
+        "235031",
+        "--arm",
+        "C",
+        "--budget",
+        "512"
+      ],
+      "id": "C-235031-b512",
+      "retries": 0,
+      "samples": 10,
+      "stall_s": 980,
+      "timeout_s": 2400
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.quanta",
+        "--stage",
+        "quantum-smoke",
+        "--seed",
+        "235031",
+        "--arm",
+        "D",
+        "--budget",
+        "512"
+      ],
+      "id": "D-235031-b512",
+      "retries": 0,
+      "samples": 10,
+      "stall_s": 980,
+      "timeout_s": 2400
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.quanta",
+        "--stage",
+        "quantum-smoke",
+        "--seed",
+        "235031",
+        "--arm",
+        "D",
+        "--budget",
+        "768"
+      ],
+      "id": "D-235031-b768",
+      "retries": 0,
+      "samples": 10,
+      "stall_s": 980,
+      "timeout_s": 2400
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.quanta",
+        "--stage",
+        "quantum-smoke",
+        "--seed",
+        "235031",
+        "--arm",
+        "C",
+        "--budget",
+        "768"
+      ],
+      "id": "C-235031-b768",
+      "retries": 0,
+      "samples": 10,
+      "stall_s": 980,
+      "timeout_s": 2400
+    }
+  ],
+  "min_free_gib": 65
+}

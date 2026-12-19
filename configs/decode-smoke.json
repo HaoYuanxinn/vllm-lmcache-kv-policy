@@ -1,0 +1,86 @@
+{
+  "context": {
+    "aggregation": "Median of eligible paired D minus C differences per seed, then median of seed medians only if each seed contributes. Retain all attempts and exclusions.",
+    "arms": {
+      "C": "full",
+      "D": "memory"
+    },
+    "barrier_token": 48,
+    "cache": "cold GPU, no L1, full L2; one 256-token block is 14 MiB",
+    "eligible": "Both arms require every observer unmerged with equal complete windows and target first token by post window end. Idle pairs have no observer metrics.",
+    "experiment": "decode-probe-v1",
+    "limitation": "Exploratory client timing. No kernel attribution, production rollout or SLO selection.",
+    "observer_tokens": 96,
+    "pairing": "Same seed, repeat, blocks and observer count across arms and shared budget cells. Match every input and output including warmups.",
+    "question": "Does the relative cost of a forced full load vs recompute depend on concurrent observers?",
+    "stage": "smoke",
+    "target": "256 * blocks + 32 input tokens, 1 output",
+    "thresholds_ms": [
+      100,
+      120,
+      150
+    ],
+    "window": 40,
+    "window_origin": "Most recent event per observer at target dispatch. The spanning interval is post.",
+    "within_trial": "Worst peak and worst per-observer peak change. Sum counts and interval durations across observers."
+  },
+  "groups": [
+    {
+      "argv": [
+        "-m",
+        "benchmark.decode_probe",
+        "--arm",
+        "C",
+        "--seed",
+        "122327",
+        "--budget",
+        "2048",
+        "--blocks",
+        "4",
+        "16",
+        "--observers",
+        "0",
+        "1",
+        "4",
+        "--repeats",
+        "1",
+        "--warm",
+        "1"
+      ],
+      "id": "C-122327-2048",
+      "retries": 0,
+      "samples": 6,
+      "stall_s": 1080,
+      "timeout_s": 2100
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.decode_probe",
+        "--arm",
+        "D",
+        "--seed",
+        "122327",
+        "--budget",
+        "2048",
+        "--blocks",
+        "4",
+        "16",
+        "--observers",
+        "0",
+        "1",
+        "4",
+        "--repeats",
+        "1",
+        "--warm",
+        "1"
+      ],
+      "id": "D-122327-2048",
+      "retries": 0,
+      "samples": 6,
+      "stall_s": 1080,
+      "timeout_s": 2100
+    }
+  ],
+  "min_free_gib": 24
+}

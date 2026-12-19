@@ -1,0 +1,153 @@
+{
+  "context": {
+    "active": [
+      8,
+      16
+    ],
+    "admission_guard": {
+      "max_errors": 0,
+      "max_read_ratio": 1.1,
+      "max_tpot_p95_ratio": 1.1,
+      "max_ttft_p95_ratio": 0.9,
+      "min_goodput_ratio": 1.05
+    },
+    "batch_tokens": 512,
+    "chunk": 256,
+    "disk_direct": true,
+    "eager": false,
+    "engine": "vllm 0.33.0, lmcache 0.5.9, torch 2.14.0",
+    "experiment": "sequence-admission-v2",
+    "files": {
+      "bailian/A-check.json": "392d6b905347786c19fbc44d6122c98a0a8376ca45db6f9bb40fb881f2e43da9",
+      "bailian/B-check.json": "ff9e4e810843b74062f014b8b27c2d123ae3f337e06711494bed321f274e8bcd",
+      "bailian/LICENSE.txt": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+      "bailian/NOTICE.txt": "ba79a2e6312254d7bf6f0558a23a8859b18470ef680ace6a5302e0f99876fd08",
+      "bailian/admission-sources.json": "b63c1afbf2ef47b8f5306141674e7c26cd2b71a33ddad1b02fffffd56c28aff2",
+      "bailian/sources.json": "ca35d1cba796a9971d599aa716ac0bb26f957d15ed1c66ec4bb6da44403ca2a5",
+      "confirm-protocol.json": "994aaaccd7c182a7e4af8e8e20189f4b234aca6f05c20dbc35ec591f2d33f69c",
+      "public-offer.json": "05879ad30b24ab8a008ff858ffdfe49216af58bcbbded0e3099ff82800f4199c",
+      "public-pilot.json": "027d68cff1f98fdc3c9330be5aacfcdf7ad84808d33cf875f53c1f8a605f36b3"
+    },
+    "gpu_bytes": 4294967296,
+    "interpretation": "Capture first positive host scheduling assignments with an identical private observer in all four cells. Time from add_request to first positive step can include waits for external KV. Do not label it as engine queue time or GPU time.",
+    "invariant": true,
+    "kv_bytes": 4294967296,
+    "l1_gib": 4,
+    "mapping": "injective-16-v1",
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "phase": "active-smoke",
+    "policy_guard": {
+      "max_errors": 0,
+      "max_read_ratio": 0.9,
+      "max_tpot_p95_ratio": 1.1,
+      "max_ttft_p95_ratio": 1.1,
+      "min_goodput_ratio": 0.95
+    },
+    "primary": "Diagnostic motivated by waiting in the public pilot. Compare C16 against C8 separately for A and B with 16 runner slots in both. Use the admission guard and require zero preemptions, actual use beyond 8 and strictly positive candidate-lower minus reference-upper 100 ms guarded goodput in each window. No default switch. Smoke tests validate measurement only.",
+    "revision": "5f7439c51ec248a0c585f7d90a41a6f57773b912",
+    "runner": 16,
+    "secondary": "Repeat the admission comparison within T. Separately apply original policy limits to T vs C within each cap, plus zero preemptions and the same streaming rule. Report paired gains and losses, all four windows, leave-one-out and 4**4 whole-window sensitivity. Keep original rates. No pooling across sources.",
+    "slo": {
+      "tpot_ms": 45,
+      "ttft_ms": 1150
+    },
+    "snapshot_sha256": "6b81f6bf6fc779ddfc19293f6b817c131c5bc162cef23dfe794b7d170afcdb54",
+    "threshold": 5,
+    "timeout_s": 900,
+    "tmpfs_logs": [
+      "vllm.log",
+      "requests.jsonl",
+      "mp.log",
+      "mp.jsonl"
+    ],
+    "warm_documents": 128,
+    "workload": "bailian-prefix-v1"
+  },
+  "groups": [
+    {
+      "argv": [
+        "-m",
+        "benchmark.bailian",
+        "--trace",
+        "A",
+        "--window",
+        "check",
+        "--arm",
+        "C",
+        "--active",
+        "8",
+        "--rate",
+        "0.421"
+      ],
+      "id": "A-check-C8",
+      "retries": 0,
+      "samples": 32,
+      "stall_s": 1500,
+      "timeout_s": 3600
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.bailian",
+        "--trace",
+        "A",
+        "--window",
+        "check",
+        "--arm",
+        "C",
+        "--active",
+        "16",
+        "--rate",
+        "0.421"
+      ],
+      "id": "A-check-C16",
+      "retries": 0,
+      "samples": 32,
+      "stall_s": 1500,
+      "timeout_s": 3600
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.bailian",
+        "--trace",
+        "B",
+        "--window",
+        "check",
+        "--arm",
+        "C",
+        "--active",
+        "16",
+        "--rate",
+        "1.237"
+      ],
+      "id": "B-check-C16",
+      "retries": 0,
+      "samples": 32,
+      "stall_s": 1500,
+      "timeout_s": 3600
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.bailian",
+        "--trace",
+        "B",
+        "--window",
+        "check",
+        "--arm",
+        "C",
+        "--active",
+        "8",
+        "--rate",
+        "1.237"
+      ],
+      "id": "B-check-C8",
+      "retries": 0,
+      "samples": 32,
+      "stall_s": 1500,
+      "timeout_s": 3600
+    }
+  ],
+  "min_free_gib": 65
+}

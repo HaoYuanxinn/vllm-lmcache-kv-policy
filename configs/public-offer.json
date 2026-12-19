@@ -1,0 +1,14 @@
+{
+  "pilot": "6dc008962598af1b75cbcf4c8dd0308c78bdfd74461553d613f3bc926334c97d",
+  "quantum": "e9ffe962bb972f60731e6560c04aa2bbadd809f383358b40fdec54b4967cc1df",
+  "traces": {
+    "A": {
+      "arms": "CTEV",
+      "rate": 0.421
+    },
+    "B": {
+      "arms": "CTEU",
+      "rate": 1.237
+    }
+  }
+}

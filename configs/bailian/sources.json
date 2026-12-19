@@ -1,0 +1,26 @@
+{
+  "block_size": 16,
+  "commit": "5f7439c51ec248a0c585f7d90a41a6f57773b912",
+  "download": {
+    "qwen_traceA_blksz_16.jsonl": "https://media.githubusercontent.com/media/alibaba-edu/qwen-bailian-usagetraces-anon/5f7439c51ec248a0c585f7d90a41a6f57773b912/qwen_traceA_blksz_16.jsonl",
+    "qwen_traceB_blksz_16.jsonl": "https://media.githubusercontent.com/media/alibaba-edu/qwen-bailian-usagetraces-anon/5f7439c51ec248a0c585f7d90a41a6f57773b912/qwen_traceB_blksz_16.jsonl"
+  },
+  "files": {
+    "A-capacity.json": "1e4611158cf2501ee14540fd8ab8f518590a603ad12e2064ff970618fa4c981c",
+    "A-pilot.json": "8ec3e3890648a7ae31fb687dd99db378aa7fe2f86a5dfd0b9dcef557109cbcf8",
+    "A-test1.json": "282669556783c4fb0a3d2940cb493a338c7c7ab0324df96baea671b950e8b1bc",
+    "A-test2.json": "241bb3f34791db41c831e8adeda0977b6d8c2975c9ce2d87079e6fa0b6517554",
+    "A-test3.json": "9f2b4476347740067bb880fecf0e9e7002271e62e75fdfafa751ca7c592f1edb",
+    "A-test4.json": "2de1d355a22794546f7fc511d6f3b7979642c5a3365c2095939ef1187bd744d0",
+    "B-capacity.json": "af0118e85669af51ea5e482d38b38b7013d36f97ac36bceb70e3ece3a4e59b77",
+    "B-pilot.json": "4521be16652946e1a33a744e48a2f013d45e4fe611c7e39d14aca53ae710b6b0",
+    "B-test1.json": "7f1fe024924b3f1789bb6233f94b8ffed632e71c57069b4d2cd8d2d186e3668c",
+    "B-test2.json": "2fcc856f0f20ef882345133b4adbed51a488edb3e29e41a5c44d1df3115e92f2",
+    "B-test3.json": "e84a88c1dd4bd58f30826e8baa826b340f7e5cce40543a6a2489a260cc40694f",
+    "B-test4.json": "099629fb6e7c5d98720c9e888dd1b0f5f0b7ab790383a8ee17aa606483fe69c3"
+  },
+  "license_sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+  "license_url": "https://raw.githubusercontent.com/alibaba-edu/qwen-bailian-usagetraces-anon/5f7439c51ec248a0c585f7d90a41a6f57773b912/LICENSE",
+  "schema": "bailian-prefix-v1",
+  "url": "https://github.com/alibaba-edu/qwen-bailian-usagetraces-anon/tree/5f7439c51ec248a0c585f7d90a41a6f57773b912"
+}

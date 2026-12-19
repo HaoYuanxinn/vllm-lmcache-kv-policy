@@ -1,0 +1,81 @@
+{
+  "context": {
+    "phase": "connectivity",
+    "snapshot_sha256": "6b81f6bf6fc779ddfc19293f6b817c131c5bc162cef23dfe794b7d170afcdb54",
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "engine": "vllm 0.33.0, lmcache 0.5.9, torch 2.14.0",
+    "chunk": 256,
+    "kv_bytes": 1879048192
+  },
+  "min_free_gib": 24,
+  "groups": [
+    {
+      "id": "native",
+      "argv": [
+        "-m",
+        "benchmark.matrix",
+        "--tier",
+        "native",
+        "--mode",
+        "full",
+        "--lengths",
+        "256",
+        "4096",
+        "--repeats",
+        "1",
+        "--warmups",
+        "1"
+      ],
+      "samples": 2,
+      "timeout_s": 1500,
+      "stall_s": 660,
+      "retries": 0
+    },
+    {
+      "id": "l1",
+      "argv": [
+        "-m",
+        "benchmark.matrix",
+        "--tier",
+        "l1",
+        "--mode",
+        "full",
+        "--lengths",
+        "256",
+        "4096",
+        "--repeats",
+        "1",
+        "--warmups",
+        "1",
+        "--skip-control"
+      ],
+      "samples": 2,
+      "timeout_s": 1500,
+      "stall_s": 660,
+      "retries": 0
+    },
+    {
+      "id": "disk",
+      "argv": [
+        "-m",
+        "benchmark.matrix",
+        "--tier",
+        "disk",
+        "--mode",
+        "full",
+        "--lengths",
+        "256",
+        "4096",
+        "--repeats",
+        "1",
+        "--warmups",
+        "1",
+        "--skip-control"
+      ],
+      "samples": 2,
+      "timeout_s": 1500,
+      "stall_s": 660,
+      "retries": 0
+    }
+  ]
+}

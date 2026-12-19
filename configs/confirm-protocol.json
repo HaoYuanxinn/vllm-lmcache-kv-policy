@@ -1,0 +1,69 @@
+{
+  "arms": {
+    "C": "full",
+    "S": "short_cost",
+    "T": "threshold",
+    "WS": "observe_short"
+  },
+  "diagnostics": "S versus T checks dependence on the table. WS versus S checks observer effects, including merged streams.",
+  "guard": {
+    "max_errors": 0,
+    "max_read_ratio": 0.9,
+    "max_tpot_p95_ratio": 1.1,
+    "max_ttft_p95_ratio": 1.1,
+    "min_goodput_ratio": 0.95
+  },
+  "interval": "Show per-seed ratios and all 4**4 paired resamples of whole seeds. No extra selection or significance rule.",
+  "n": 1000,
+  "orders": [
+    [
+      "C",
+      "S",
+      "WS",
+      "T"
+    ],
+    [
+      "S",
+      "T",
+      "C",
+      "WS"
+    ],
+    [
+      "T",
+      "WS",
+      "S",
+      "C"
+    ],
+    [
+      "WS",
+      "C",
+      "T",
+      "S"
+    ]
+  ],
+  "paired_bootstrap": {
+    "block_size": 50,
+    "draws": 2000,
+    "seed": 115471
+  },
+  "primary": "S versus C. Same pooled point requirements for T versus C as a challenger.",
+  "progress": "worker",
+  "question": "Does the bounded cost rule save reads with service guardrails without polling?",
+  "rate": 2.032,
+  "reference": "6946827899cdfdc74c414def787eb4f8d90648b5527697f736816fc46c8a104b",
+  "schema": 1,
+  "seeds": [
+    93827,
+    97453,
+    101513,
+    106619
+  ],
+  "selection": "1802403fcee00eeb1c1b5ec0cdaf74e16ea0f82ce3f36f7fd3750ab165424fa0",
+  "short_limit": 4,
+  "slo": {
+    "tpot_ms": 45,
+    "ttft_ms": 1150
+  },
+  "table": "3d1dc62e52e2bbc8cbea800e3cd8658747c0f028520ff0e9dadf1f09fabf9c20",
+  "threshold": 5
+}

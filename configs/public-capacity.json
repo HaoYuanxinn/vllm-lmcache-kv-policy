@@ -1,0 +1,92 @@
+{
+  "context": {
+    "batch_tokens": 512,
+    "candidates": "Always C, T and E. One additional rule only if it both declines and differs from E on at least one C pilot opportunity. Prefer V when it passes the independent quantum test. Otherwise use U if eligible. Shadow all decisions on every first plan.",
+    "capacity_k": 8,
+    "chunk": 256,
+    "disk_direct": true,
+    "eager": false,
+    "engine": "vllm 0.33.0, lmcache 0.5.9, torch 2.14.0",
+    "experiment": "public-trace-v1",
+    "files": {
+      "bailian/A-capacity.json": "1e4611158cf2501ee14540fd8ab8f518590a603ad12e2064ff970618fa4c981c",
+      "bailian/B-capacity.json": "af0118e85669af51ea5e482d38b38b7013d36f97ac36bceb70e3ece3a4e59b77",
+      "bailian/LICENSE.txt": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+      "bailian/NOTICE.txt": "ba79a2e6312254d7bf6f0558a23a8859b18470ef680ace6a5302e0f99876fd08",
+      "bailian/sources.json": "ca35d1cba796a9971d599aa716ac0bb26f957d15ed1c66ec4bb6da44403ca2a5",
+      "confirm-protocol.json": "994aaaccd7c182a7e4af8e8e20189f4b234aca6f05c20dbc35ec591f2d33f69c",
+      "cost.json": "3d1dc62e52e2bbc8cbea800e3cd8658747c0f028520ff0e9dadf1f09fabf9c20",
+      "exact.json": "1fc4766e9a1ce0110bb6a2885548607b5f29a408a1a55c81a438de4d0394f91d",
+      "selection.json": "1802403fcee00eeb1c1b5ec0cdaf74e16ea0f82ce3f36f7fd3750ab165424fa0",
+      "transfer-model.json": "abf537b940493a32d3e6e98a68a41df65ee8af76412357b4bd9d061599fbab5e"
+    },
+    "gpu_bytes": 4294967296,
+    "guard": {
+      "max_errors": 0,
+      "max_read_ratio": 0.9,
+      "max_tpot_p95_ratio": 1.1,
+      "max_ttft_p95_ratio": 1.1,
+      "min_goodput_ratio": 0.95
+    },
+    "invariant": true,
+    "kv_bytes": 4294967296,
+    "l1_gib": 4,
+    "mapping": "injective-16-v1",
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "phase": "public-capacity",
+    "preparation": "Use distinct row windows of anonymous 16-token block IDs. Synthetic inputs, no second chat template. Keep exact timed input and output lengths for input+output<=9216 and >=2 output tokens. Warm sequentially with one output.",
+    "primary": "Separate primary T versus C within A and B. Original five pooled service limits and for every window a strictly positive margin of T 100 ms guarded lower goodput minus C upper. No promotion if either trace fails. Secondary arms use identical limits. Also report actual SSE event silence, scheduled arrival, full drain, and output strata. Retain negative results. No claims of production generality.",
+    "revision": "5f7439c51ec248a0c585f7d90a41a6f57773b912",
+    "slo": {
+      "tpot_ms": 45,
+      "ttft_ms": 1150
+    },
+    "snapshot_sha256": "6b81f6bf6fc779ddfc19293f6b817c131c5bc162cef23dfe794b7d170afcdb54",
+    "thresholds": {
+      "E": 2,
+      "T": 5
+    },
+    "timeout_s": 900,
+    "timing": "Capacity at k=8. Per source take 75% of completed req/s rounded down to .001. Scale original relative timestamps by a single multiplier per window. Keep ties in source order. In a separate pilot reduce offered rate once by 20% if peak clients >=32 or concurrent requests at the last send >=16 or any preemption. Require pilot p95 send lag <=50 ms. No rate selection from the test.",
+    "uncertainty": "Show each window, every leave-one-window-out result and percentiles across all 4**4 paired whole-window resamples. These are sensitivity ranges. Windows from one source can be correlated.",
+    "warm_documents": 128,
+    "workload": "bailian-prefix-v1"
+  },
+  "groups": [
+    {
+      "argv": [
+        "-m",
+        "benchmark.bailian",
+        "--trace",
+        "A",
+        "--window",
+        "capacity",
+        "--arm",
+        "C"
+      ],
+      "id": "A-capacity-C",
+      "retries": 0,
+      "samples": 256,
+      "stall_s": 1800,
+      "timeout_s": 4200
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.bailian",
+        "--trace",
+        "B",
+        "--window",
+        "capacity",
+        "--arm",
+        "C"
+      ],
+      "id": "B-capacity-C",
+      "retries": 0,
+      "samples": 256,
+      "stall_s": 1800,
+      "timeout_s": 4200
+    }
+  ],
+  "min_free_gib": 65
+}

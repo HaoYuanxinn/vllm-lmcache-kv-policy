@@ -1,0 +1,204 @@
+{
+  "context": {
+    "before_and_after_intervals": 40,
+    "cost": "3d1dc62e52e2bbc8cbea800e3cd8658747c0f028520ff0e9dadf1f09fabf9c20",
+    "decision": "exploratory, keep all pairs and report late triggers and incomplete overlap",
+    "estimate": "median across six within-seed medians of paired differences",
+    "experiment": "neighbor-v1",
+    "measured_pairs": 8,
+    "other_prefix": 4096,
+    "other_question": 32,
+    "other_tokens": 1,
+    "primary": "(post max ITL - pre max ITL) for F minus C, ms",
+    "probe_prompt": 128,
+    "probe_tokens": 96,
+    "question": "Effect of another request's loading choice on ongoing decode",
+    "secondary": "total over the same intervals, probe TPOT and other TTFT",
+    "selection": "1802403fcee00eeb1c1b5ec0cdaf74e16ea0f82ce3f36f7fd3750ab165424fa0",
+    "trigger_token": 48,
+    "warm_pairs": 2
+  },
+  "groups": [
+    {
+      "argv": [
+        "-m",
+        "benchmark.neighbor",
+        "--arm",
+        "C",
+        "--seed",
+        "59359"
+      ],
+      "id": "C-59359",
+      "retries": 0,
+      "samples": 8,
+      "stall_s": 540,
+      "timeout_s": 1200
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.neighbor",
+        "--arm",
+        "F",
+        "--seed",
+        "59359"
+      ],
+      "id": "F-59359",
+      "retries": 0,
+      "samples": 8,
+      "stall_s": 540,
+      "timeout_s": 1200
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.neighbor",
+        "--arm",
+        "F",
+        "--seed",
+        "60077"
+      ],
+      "id": "F-60077",
+      "retries": 0,
+      "samples": 8,
+      "stall_s": 540,
+      "timeout_s": 1200
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.neighbor",
+        "--arm",
+        "C",
+        "--seed",
+        "60077"
+      ],
+      "id": "C-60077",
+      "retries": 0,
+      "samples": 8,
+      "stall_s": 540,
+      "timeout_s": 1200
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.neighbor",
+        "--arm",
+        "F",
+        "--seed",
+        "61643"
+      ],
+      "id": "F-61643",
+      "retries": 0,
+      "samples": 8,
+      "stall_s": 540,
+      "timeout_s": 1200
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.neighbor",
+        "--arm",
+        "C",
+        "--seed",
+        "61643"
+      ],
+      "id": "C-61643",
+      "retries": 0,
+      "samples": 8,
+      "stall_s": 540,
+      "timeout_s": 1200
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.neighbor",
+        "--arm",
+        "C",
+        "--seed",
+        "62971"
+      ],
+      "id": "C-62971",
+      "retries": 0,
+      "samples": 8,
+      "stall_s": 540,
+      "timeout_s": 1200
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.neighbor",
+        "--arm",
+        "F",
+        "--seed",
+        "62971"
+      ],
+      "id": "F-62971",
+      "retries": 0,
+      "samples": 8,
+      "stall_s": 540,
+      "timeout_s": 1200
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.neighbor",
+        "--arm",
+        "C",
+        "--seed",
+        "63103"
+      ],
+      "id": "C-63103",
+      "retries": 0,
+      "samples": 8,
+      "stall_s": 540,
+      "timeout_s": 1200
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.neighbor",
+        "--arm",
+        "F",
+        "--seed",
+        "63103"
+      ],
+      "id": "F-63103",
+      "retries": 0,
+      "samples": 8,
+      "stall_s": 540,
+      "timeout_s": 1200
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.neighbor",
+        "--arm",
+        "F",
+        "--seed",
+        "64919"
+      ],
+      "id": "F-64919",
+      "retries": 0,
+      "samples": 8,
+      "stall_s": 540,
+      "timeout_s": 1200
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.neighbor",
+        "--arm",
+        "C",
+        "--seed",
+        "64919"
+      ],
+      "id": "C-64919",
+      "retries": 0,
+      "samples": 8,
+      "stall_s": 540,
+      "timeout_s": 1200
+    }
+  ],
+  "min_free_gib": 24
+}

@@ -1,0 +1,62 @@
+{
+  "context": {
+    "blocks": [
+      4,
+      16
+    ],
+    "clock_guard_ns": 1000000,
+    "coverage": "Count API abort seen before L2 task completion separately from client close.",
+    "experiment": "inflight-v1",
+    "recovery": "Require drained queues, locks and staging, then cold-identical retry.",
+    "repeats": 2,
+    "trigger": "MP load hook after submission (zero bytes on refusal)"
+  },
+  "groups": [
+    {
+      "argv": [
+        "-m",
+        "benchmark.inflight",
+        "--arm",
+        "C",
+        "--repeats",
+        "2"
+      ],
+      "id": "C",
+      "retries": 0,
+      "samples": 4,
+      "stall_s": 1050,
+      "timeout_s": 2050
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.inflight",
+        "--arm",
+        "S",
+        "--repeats",
+        "2"
+      ],
+      "id": "S",
+      "retries": 0,
+      "samples": 4,
+      "stall_s": 1050,
+      "timeout_s": 2050
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.inflight",
+        "--arm",
+        "T",
+        "--repeats",
+        "2"
+      ],
+      "id": "T",
+      "retries": 0,
+      "samples": 4,
+      "stall_s": 1050,
+      "timeout_s": 2050
+    }
+  ],
+  "min_free_gib": 24
+}

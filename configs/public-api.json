@@ -1,0 +1,369 @@
+{
+  "context": {
+    "batch_tokens": 512,
+    "candidates": "Always C, T and E. One additional rule only if it both declines and differs from E on at least one C pilot opportunity. Prefer V when it passes the independent quantum test. Otherwise use U if eligible. Shadow all decisions on every first plan.",
+    "capacity_k": 8,
+    "chunk": 256,
+    "disk_direct": true,
+    "eager": false,
+    "engine": "vllm 0.33.0, lmcache 0.5.9, torch 2.14.0",
+    "experiment": "public-trace-v1",
+    "files": {
+      "bailian/B-test1.json": "7f1fe024924b3f1789bb6233f94b8ffed632e71c57069b4d2cd8d2d186e3668c",
+      "bailian/B-test2.json": "2fcc856f0f20ef882345133b4adbed51a488edb3e29e41a5c44d1df3115e92f2",
+      "bailian/B-test3.json": "e84a88c1dd4bd58f30826e8baa826b340f7e5cce40543a6a2489a260cc40694f",
+      "bailian/B-test4.json": "099629fb6e7c5d98720c9e888dd1b0f5f0b7ab790383a8ee17aa606483fe69c3",
+      "bailian/LICENSE.txt": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+      "bailian/NOTICE.txt": "ba79a2e6312254d7bf6f0558a23a8859b18470ef680ace6a5302e0f99876fd08",
+      "bailian/sources.json": "ca35d1cba796a9971d599aa716ac0bb26f957d15ed1c66ec4bb6da44403ca2a5",
+      "confirm-protocol.json": "994aaaccd7c182a7e4af8e8e20189f4b234aca6f05c20dbc35ec591f2d33f69c",
+      "cost.json": "3d1dc62e52e2bbc8cbea800e3cd8658747c0f028520ff0e9dadf1f09fabf9c20",
+      "exact.json": "1fc4766e9a1ce0110bb6a2885548607b5f29a408a1a55c81a438de4d0394f91d",
+      "public-capacity.json": "c09e4ac83088a013c453588a777831d22a4b142e9a325c594cec18bfcfd2eacb",
+      "public-load.json": "0986701e17b3707fc16982642f47ce257bcdec7d9598bfda304c315873cb668e",
+      "public-offer.json": "05879ad30b24ab8a008ff858ffdfe49216af58bcbbded0e3099ff82800f4199c",
+      "public-pilot.json": "027d68cff1f98fdc3c9330be5aacfcdf7ad84808d33cf875f53c1f8a605f36b3",
+      "quantum-grid.json": "77f580bd68f8c8286066c9e3eb6a014932df8f96732b0a3df7e789c3670ce6e1",
+      "selection.json": "1802403fcee00eeb1c1b5ec0cdaf74e16ea0f82ce3f36f7fd3750ab165424fa0",
+      "transfer-model.json": "abf537b940493a32d3e6e98a68a41df65ee8af76412357b4bd9d061599fbab5e"
+    },
+    "gpu_bytes": 4294967296,
+    "guard": {
+      "max_errors": 0,
+      "max_read_ratio": 0.9,
+      "max_tpot_p95_ratio": 1.1,
+      "max_ttft_p95_ratio": 1.1,
+      "min_goodput_ratio": 0.95
+    },
+    "invariant": true,
+    "kv_bytes": 4294967296,
+    "l1_gib": 4,
+    "mapping": "injective-16-v1",
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "phase": "public-api",
+    "preparation": "Use distinct row windows of anonymous 16-token block IDs. Synthetic inputs, no second chat template. Keep exact timed input and output lengths for input+output<=9216 and >=2 output tokens. Warm sequentially with one output.",
+    "primary": "Separate primary T versus C within A and B. Original five pooled service limits and for every window a strictly positive margin of T 100 ms guarded lower goodput minus C upper. No promotion if either trace fails. Secondary arms use identical limits. Also report actual SSE event silence, scheduled arrival, full drain, and output strata. Retain negative results. No claims of production generality.",
+    "revision": "5f7439c51ec248a0c585f7d90a41a6f57773b912",
+    "slo": {
+      "tpot_ms": 45,
+      "ttft_ms": 1150
+    },
+    "snapshot_sha256": "6b81f6bf6fc779ddfc19293f6b817c131c5bc162cef23dfe794b7d170afcdb54",
+    "thresholds": {
+      "E": 2,
+      "T": 5
+    },
+    "timeout_s": 900,
+    "timing": "Capacity at k=8. Per source take 75% of completed req/s rounded down to .001. Scale original relative timestamps by a single multiplier per window. Keep ties in source order. In a separate pilot reduce offered rate once by 20% if peak clients >=32 or concurrent requests at the last send >=16 or any preemption. Require pilot p95 send lag <=50 ms. No rate selection from the test.",
+    "uncertainty": "Show each window, every leave-one-window-out result and percentiles across all 4**4 paired whole-window resamples. These are sensitivity ranges. Windows from one source can be correlated.",
+    "warm_documents": 128,
+    "workload": "bailian-prefix-v1"
+  },
+  "groups": [
+    {
+      "argv": [
+        "-m",
+        "benchmark.bailian",
+        "--trace",
+        "B",
+        "--window",
+        "test1",
+        "--arm",
+        "C",
+        "--rate",
+        "1.237"
+      ],
+      "id": "B-test1-C",
+      "retries": 0,
+      "samples": 768,
+      "stall_s": 1800,
+      "timeout_s": 3600
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.bailian",
+        "--trace",
+        "B",
+        "--window",
+        "test1",
+        "--arm",
+        "T",
+        "--rate",
+        "1.237"
+      ],
+      "id": "B-test1-T",
+      "retries": 0,
+      "samples": 768,
+      "stall_s": 1800,
+      "timeout_s": 3600
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.bailian",
+        "--trace",
+        "B",
+        "--window",
+        "test1",
+        "--arm",
+        "U",
+        "--rate",
+        "1.237"
+      ],
+      "id": "B-test1-U",
+      "retries": 0,
+      "samples": 768,
+      "stall_s": 1800,
+      "timeout_s": 3600
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.bailian",
+        "--trace",
+        "B",
+        "--window",
+        "test1",
+        "--arm",
+        "E",
+        "--rate",
+        "1.237"
+      ],
+      "id": "B-test1-E",
+      "retries": 0,
+      "samples": 768,
+      "stall_s": 1800,
+      "timeout_s": 3600
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.bailian",
+        "--trace",
+        "B",
+        "--window",
+        "test2",
+        "--arm",
+        "T",
+        "--rate",
+        "1.237"
+      ],
+      "id": "B-test2-T",
+      "retries": 0,
+      "samples": 768,
+      "stall_s": 1800,
+      "timeout_s": 3600
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.bailian",
+        "--trace",
+        "B",
+        "--window",
+        "test2",
+        "--arm",
+        "E",
+        "--rate",
+        "1.237"
+      ],
+      "id": "B-test2-E",
+      "retries": 0,
+      "samples": 768,
+      "stall_s": 1800,
+      "timeout_s": 3600
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.bailian",
+        "--trace",
+        "B",
+        "--window",
+        "test2",
+        "--arm",
+        "C",
+        "--rate",
+        "1.237"
+      ],
+      "id": "B-test2-C",
+      "retries": 0,
+      "samples": 768,
+      "stall_s": 1800,
+      "timeout_s": 3600
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.bailian",
+        "--trace",
+        "B",
+        "--window",
+        "test2",
+        "--arm",
+        "U",
+        "--rate",
+        "1.237"
+      ],
+      "id": "B-test2-U",
+      "retries": 0,
+      "samples": 768,
+      "stall_s": 1800,
+      "timeout_s": 3600
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.bailian",
+        "--trace",
+        "B",
+        "--window",
+        "test3",
+        "--arm",
+        "E",
+        "--rate",
+        "1.237"
+      ],
+      "id": "B-test3-E",
+      "retries": 0,
+      "samples": 768,
+      "stall_s": 1800,
+      "timeout_s": 3600
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.bailian",
+        "--trace",
+        "B",
+        "--window",
+        "test3",
+        "--arm",
+        "U",
+        "--rate",
+        "1.237"
+      ],
+      "id": "B-test3-U",
+      "retries": 0,
+      "samples": 768,
+      "stall_s": 1800,
+      "timeout_s": 3600
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.bailian",
+        "--trace",
+        "B",
+        "--window",
+        "test3",
+        "--arm",
+        "T",
+        "--rate",
+        "1.237"
+      ],
+      "id": "B-test3-T",
+      "retries": 0,
+      "samples": 768,
+      "stall_s": 1800,
+      "timeout_s": 3600
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.bailian",
+        "--trace",
+        "B",
+        "--window",
+        "test3",
+        "--arm",
+        "C",
+        "--rate",
+        "1.237"
+      ],
+      "id": "B-test3-C",
+      "retries": 0,
+      "samples": 768,
+      "stall_s": 1800,
+      "timeout_s": 3600
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.bailian",
+        "--trace",
+        "B",
+        "--window",
+        "test4",
+        "--arm",
+        "U",
+        "--rate",
+        "1.237"
+      ],
+      "id": "B-test4-U",
+      "retries": 0,
+      "samples": 768,
+      "stall_s": 1800,
+      "timeout_s": 3600
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.bailian",
+        "--trace",
+        "B",
+        "--window",
+        "test4",
+        "--arm",
+        "C",
+        "--rate",
+        "1.237"
+      ],
+      "id": "B-test4-C",
+      "retries": 0,
+      "samples": 768,
+      "stall_s": 1800,
+      "timeout_s": 3600
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.bailian",
+        "--trace",
+        "B",
+        "--window",
+        "test4",
+        "--arm",
+        "E",
+        "--rate",
+        "1.237"
+      ],
+      "id": "B-test4-E",
+      "retries": 0,
+      "samples": 768,
+      "stall_s": 1800,
+      "timeout_s": 3600
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.bailian",
+        "--trace",
+        "B",
+        "--window",
+        "test4",
+        "--arm",
+        "T",
+        "--rate",
+        "1.237"
+      ],
+      "id": "B-test4-T",
+      "retries": 0,
+      "samples": 768,
+      "stall_s": 1800,
+      "timeout_s": 3600
+    }
+  ],
+  "min_free_gib": 65
+}

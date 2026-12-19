@@ -1,0 +1,39 @@
+{
+  "context": {
+    "attribution": "Match the ordered token assignment, NVTX label, process and host thread. Match a runtime launch contained by that range to each kernel by process and correlation ID. Allow a single graph launch to have many kernels. No assignment for calls outside marked execute_model. Never split a shared batch across requests.",
+    "chunk": 256,
+    "eager": false,
+    "engine": "vllm 0.33.0, lmcache 0.5.9, torch 2.14.0",
+    "experiment": "tagged-execution-v1",
+    "invariant": true,
+    "kv_bytes": 4294967296,
+    "l1_gib": 8,
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "phase": "link-smoke",
+    "question": "Which GPU kernels were submitted from a worker call containing the target?",
+    "reporting": "Use union time within a worker batch and across target batches. Bound peak overlap by clock uncertainty. Keep missing client intervals and attempts. Diagnostic launches are intentionally excluded from service timing.",
+    "snapshot_sha256": "6b81f6bf6fc779ddfc19293f6b817c131c5bc162cef23dfe794b7d170afcdb54"
+  },
+  "groups": [
+    {
+      "argv": [
+        "-m",
+        "benchmark.linked",
+        "--arm",
+        "D",
+        "--seed",
+        "245039",
+        "--blocks",
+        "4",
+        "--budget",
+        "512"
+      ],
+      "id": "D-245039-n4-b512",
+      "retries": 0,
+      "samples": 1,
+      "stall_s": 1750,
+      "timeout_s": 1900
+    }
+  ],
+  "min_free_gib": 65
+}

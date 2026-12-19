@@ -1,0 +1,791 @@
+{
+  "arms": {
+    "C": "full",
+    "D": "memory",
+    "F": "cost",
+    "G": "bridge",
+    "H": "hybrid",
+    "R": "ratio"
+  },
+  "compare": [
+    "F",
+    "G",
+    "R"
+  ],
+  "decision": "all three two-sided 95% lower bounds of reference minus H > 0, token agreement and TPOT guard",
+  "guard_ms": 37.1328374,
+  "interval": "paired hierarchical resampling of seeds, then documents within layout",
+  "margin_ms": 5.0,
+  "max_errors": 0,
+  "max_tpot_p95_ratio": 1.1,
+  "model": "abf537b940493a32d3e6e98a68a41df65ee8af76412357b4bd9d061599fbab5e",
+  "orders": [
+    "CFHRGD",
+    "RHDGFC",
+    "GDFCHR"
+  ],
+  "primary": "mean TTFT measured in separate controlled deployments",
+  "repeats": 4,
+  "resampling": {
+    "draws": 10000,
+    "seed": 23011
+  },
+  "schema": 1,
+  "seeds": [
+    64513,
+    69127,
+    73037
+  ],
+  "threshold": 0.58419066,
+  "training": "62f3d7991e99b3f2bd08a10f3b392572db30465ea288bba54f0dc74efebb92e8",
+  "units": [
+    {
+      "actions": {
+        "C": [
+          "full",
+          "baseline"
+        ],
+        "D": [
+          "memory",
+          "forced"
+        ],
+        "F": [
+          "full",
+          "unknown"
+        ],
+        "G": [
+          "full",
+          "bridge"
+        ],
+        "H": [
+          "full",
+          "estimate"
+        ],
+        "R": [
+          "full",
+          "ratio"
+        ]
+      },
+      "disk": 1,
+      "estimates_ms": -117.57721,
+      "key": "3/-1/3/quarter",
+      "memory": 0,
+      "searched": 6,
+      "source": "grid"
+    },
+    {
+      "actions": {
+        "C": [
+          "full",
+          "baseline"
+        ],
+        "D": [
+          "memory",
+          "forced"
+        ],
+        "F": [
+          "full",
+          "unknown"
+        ],
+        "G": [
+          "full",
+          "bridge"
+        ],
+        "H": [
+          "full",
+          "estimate"
+        ],
+        "R": [
+          "full",
+          "ratio"
+        ]
+      },
+      "disk": 3,
+      "estimates_ms": -29.85375,
+      "key": "3/-1/3/half",
+      "memory": 0,
+      "searched": 6,
+      "source": "grid"
+    },
+    {
+      "actions": {
+        "C": [
+          "full",
+          "baseline"
+        ],
+        "D": [
+          "memory",
+          "forced"
+        ],
+        "F": [
+          "full",
+          "unknown"
+        ],
+        "G": [
+          "full",
+          "bridge"
+        ],
+        "H": [
+          "full",
+          "estimate"
+        ],
+        "R": [
+          "memory",
+          "ratio"
+        ]
+      },
+      "disk": 4,
+      "estimates_ms": 14.00798,
+      "key": "3/-1/3/most",
+      "memory": 0,
+      "searched": 6,
+      "source": "grid"
+    },
+    {
+      "actions": {
+        "C": [
+          "full",
+          "baseline"
+        ],
+        "D": [
+          "memory",
+          "forced"
+        ],
+        "F": [
+          "full",
+          "unknown"
+        ],
+        "G": [
+          "full",
+          "bridge"
+        ],
+        "H": [
+          "memory",
+          "estimate"
+        ],
+        "R": [
+          "memory",
+          "ratio"
+        ]
+      },
+      "disk": 5,
+      "estimates_ms": 57.86971,
+      "key": "3/-1/3/most",
+      "memory": 0,
+      "searched": 6,
+      "source": "grid"
+    },
+    {
+      "actions": {
+        "C": [
+          "full",
+          "baseline"
+        ],
+        "D": [
+          "memory",
+          "forced"
+        ],
+        "F": [
+          "full",
+          "unknown"
+        ],
+        "G": [
+          "memory",
+          "bridge"
+        ],
+        "H": [
+          "memory",
+          "estimate"
+        ],
+        "R": [
+          "memory",
+          "ratio"
+        ]
+      },
+      "disk": 6,
+      "estimates_ms": 101.73145,
+      "key": "3/-1/3/all",
+      "memory": 0,
+      "searched": 6,
+      "source": "grid"
+    },
+    {
+      "actions": {
+        "C": [
+          "full",
+          "baseline"
+        ],
+        "D": [
+          "memory",
+          "forced"
+        ],
+        "F": [
+          "full",
+          "conservative"
+        ],
+        "G": [
+          "full",
+          "bridge"
+        ],
+        "H": [
+          "full",
+          "conservative"
+        ],
+        "R": [
+          "full",
+          "ratio"
+        ]
+      },
+      "disk": 2,
+      "estimates_ms": -227.45716,
+      "key": "4/-1/4/quarter",
+      "memory": 0,
+      "searched": 12,
+      "source": "grid"
+    },
+    {
+      "actions": {
+        "C": [
+          "full",
+          "baseline"
+        ],
+        "D": [
+          "memory",
+          "forced"
+        ],
+        "F": [
+          "full",
+          "conservative"
+        ],
+        "G": [
+          "full",
+          "bridge"
+        ],
+        "H": [
+          "full",
+          "conservative"
+        ],
+        "R": [
+          "full",
+          "ratio"
+        ]
+      },
+      "disk": 6,
+      "estimates_ms": -52.01024,
+      "key": "4/-1/4/half",
+      "memory": 0,
+      "searched": 12,
+      "source": "grid"
+    },
+    {
+      "actions": {
+        "C": [
+          "full",
+          "baseline"
+        ],
+        "D": [
+          "memory",
+          "forced"
+        ],
+        "F": [
+          "full",
+          "unknown"
+        ],
+        "G": [
+          "full",
+          "bridge"
+        ],
+        "H": [
+          "full",
+          "estimate"
+        ],
+        "R": [
+          "memory",
+          "ratio"
+        ]
+      },
+      "disk": 8,
+      "estimates_ms": 35.71323,
+      "key": "4/-1/4/most",
+      "memory": 0,
+      "searched": 12,
+      "source": "grid"
+    },
+    {
+      "actions": {
+        "C": [
+          "full",
+          "baseline"
+        ],
+        "D": [
+          "memory",
+          "forced"
+        ],
+        "F": [
+          "full",
+          "unknown"
+        ],
+        "G": [
+          "full",
+          "bridge"
+        ],
+        "H": [
+          "memory",
+          "estimate"
+        ],
+        "R": [
+          "memory",
+          "ratio"
+        ]
+      },
+      "disk": 10,
+      "estimates_ms": 123.43669,
+      "key": "4/-1/4/most",
+      "memory": 0,
+      "searched": 12,
+      "source": "grid"
+    },
+    {
+      "actions": {
+        "C": [
+          "full",
+          "baseline"
+        ],
+        "D": [
+          "memory",
+          "forced"
+        ],
+        "F": [
+          "memory",
+          "gain"
+        ],
+        "G": [
+          "memory",
+          "bridge"
+        ],
+        "H": [
+          "memory",
+          "gain"
+        ],
+        "R": [
+          "memory",
+          "ratio"
+        ]
+      },
+      "disk": 12,
+      "estimates_ms": 211.16015,
+      "key": "4/-1/4/all",
+      "memory": 0,
+      "searched": 12,
+      "source": "grid"
+    },
+    {
+      "actions": {
+        "C": [
+          "full",
+          "baseline"
+        ],
+        "D": [
+          "memory",
+          "forced"
+        ],
+        "F": [
+          "full",
+          "unknown"
+        ],
+        "G": [
+          "full",
+          "bridge"
+        ],
+        "H": [
+          "full",
+          "estimate"
+        ],
+        "R": [
+          "full",
+          "ratio"
+        ]
+      },
+      "disk": 3,
+      "estimates_ms": -322.86673,
+      "key": "5/2/4/quarter",
+      "memory": 4,
+      "searched": 20,
+      "source": "grid"
+    },
+    {
+      "actions": {
+        "C": [
+          "full",
+          "baseline"
+        ],
+        "D": [
+          "memory",
+          "forced"
+        ],
+        "F": [
+          "full",
+          "unknown"
+        ],
+        "G": [
+          "full",
+          "bridge"
+        ],
+        "H": [
+          "full",
+          "estimate"
+        ],
+        "R": [
+          "full",
+          "ratio"
+        ]
+      },
+      "disk": 8,
+      "estimates_ms": -103.55807,
+      "key": "5/2/4/half",
+      "memory": 4,
+      "searched": 20,
+      "source": "grid"
+    },
+    {
+      "actions": {
+        "C": [
+          "full",
+          "baseline"
+        ],
+        "D": [
+          "memory",
+          "forced"
+        ],
+        "F": [
+          "full",
+          "unknown"
+        ],
+        "G": [
+          "full",
+          "bridge"
+        ],
+        "H": [
+          "full",
+          "estimate"
+        ],
+        "R": [
+          "memory",
+          "ratio"
+        ]
+      },
+      "disk": 11,
+      "estimates_ms": 28.02712,
+      "key": "5/2/4/most",
+      "memory": 4,
+      "searched": 20,
+      "source": "grid"
+    },
+    {
+      "actions": {
+        "C": [
+          "full",
+          "baseline"
+        ],
+        "D": [
+          "memory",
+          "forced"
+        ],
+        "F": [
+          "full",
+          "unknown"
+        ],
+        "G": [
+          "full",
+          "bridge"
+        ],
+        "H": [
+          "memory",
+          "estimate"
+        ],
+        "R": [
+          "memory",
+          "ratio"
+        ]
+      },
+      "disk": 14,
+      "estimates_ms": 159.61232,
+      "key": "5/2/4/most",
+      "memory": 4,
+      "searched": 20,
+      "source": "grid"
+    },
+    {
+      "actions": {
+        "C": [
+          "full",
+          "baseline"
+        ],
+        "D": [
+          "memory",
+          "forced"
+        ],
+        "F": [
+          "full",
+          "unknown"
+        ],
+        "G": [
+          "memory",
+          "bridge"
+        ],
+        "H": [
+          "memory",
+          "estimate"
+        ],
+        "R": [
+          "memory",
+          "ratio"
+        ]
+      },
+      "disk": 16,
+      "estimates_ms": 247.33578,
+      "key": "5/2/4/all",
+      "memory": 4,
+      "searched": 20,
+      "source": "grid"
+    },
+    {
+      "actions": {
+        "C": [
+          "full",
+          "baseline"
+        ],
+        "D": [
+          "memory",
+          "forced"
+        ],
+        "F": [
+          "full",
+          "unknown"
+        ],
+        "G": [
+          "full",
+          "bridge"
+        ],
+        "H": [
+          "full",
+          "estimate"
+        ],
+        "R": [
+          "full",
+          "ratio"
+        ]
+      },
+      "disk": 3,
+      "estimates_ms": -322.86673,
+      "key": "5/4/4/quarter",
+      "memory": 12,
+      "searched": 28,
+      "source": "grid"
+    },
+    {
+      "actions": {
+        "C": [
+          "full",
+          "baseline"
+        ],
+        "D": [
+          "memory",
+          "forced"
+        ],
+        "F": [
+          "full",
+          "unknown"
+        ],
+        "G": [
+          "full",
+          "bridge"
+        ],
+        "H": [
+          "full",
+          "estimate"
+        ],
+        "R": [
+          "full",
+          "ratio"
+        ]
+      },
+      "disk": 8,
+      "estimates_ms": -103.55807,
+      "key": "5/4/4/half",
+      "memory": 12,
+      "searched": 28,
+      "source": "grid"
+    },
+    {
+      "actions": {
+        "C": [
+          "full",
+          "baseline"
+        ],
+        "D": [
+          "memory",
+          "forced"
+        ],
+        "F": [
+          "full",
+          "unknown"
+        ],
+        "G": [
+          "full",
+          "bridge"
+        ],
+        "H": [
+          "full",
+          "estimate"
+        ],
+        "R": [
+          "memory",
+          "ratio"
+        ]
+      },
+      "disk": 11,
+      "estimates_ms": 28.02712,
+      "key": "5/4/4/most",
+      "memory": 12,
+      "searched": 28,
+      "source": "grid"
+    },
+    {
+      "actions": {
+        "C": [
+          "full",
+          "baseline"
+        ],
+        "D": [
+          "memory",
+          "forced"
+        ],
+        "F": [
+          "full",
+          "unknown"
+        ],
+        "G": [
+          "full",
+          "bridge"
+        ],
+        "H": [
+          "memory",
+          "estimate"
+        ],
+        "R": [
+          "memory",
+          "ratio"
+        ]
+      },
+      "disk": 14,
+      "estimates_ms": 159.61232,
+      "key": "5/4/4/most",
+      "memory": 12,
+      "searched": 28,
+      "source": "grid"
+    },
+    {
+      "actions": {
+        "C": [
+          "full",
+          "baseline"
+        ],
+        "D": [
+          "memory",
+          "forced"
+        ],
+        "F": [
+          "memory",
+          "gain"
+        ],
+        "G": [
+          "memory",
+          "bridge"
+        ],
+        "H": [
+          "memory",
+          "gain"
+        ],
+        "R": [
+          "memory",
+          "ratio"
+        ]
+      },
+      "disk": 16,
+      "estimates_ms": 247.33578,
+      "key": "5/4/4/all",
+      "memory": 12,
+      "searched": 28,
+      "source": "grid"
+    },
+    {
+      "actions": {
+        "C": [
+          "full",
+          "baseline"
+        ],
+        "D": [
+          "memory",
+          "forced"
+        ],
+        "F": [
+          "full",
+          "unknown"
+        ],
+        "G": [
+          "memory",
+          "bridge"
+        ],
+        "H": [
+          "full",
+          "estimate"
+        ],
+        "R": [
+          "memory",
+          "ratio"
+        ]
+      },
+      "disk": 1,
+      "estimates_ms": -26.23599,
+      "key": "2/2/0/all",
+      "memory": 3,
+      "searched": 4,
+      "source": "pilot"
+    },
+    {
+      "actions": {
+        "C": [
+          "full",
+          "baseline"
+        ],
+        "D": [
+          "memory",
+          "forced"
+        ],
+        "F": [
+          "full",
+          "unknown"
+        ],
+        "G": [
+          "memory",
+          "bridge"
+        ],
+        "H": [
+          "full",
+          "estimate"
+        ],
+        "R": [
+          "memory",
+          "ratio"
+        ]
+      },
+      "disk": 3,
+      "estimates_ms": 10.24025,
+      "key": "4/4/2/all",
+      "memory": 13,
+      "searched": 16,
+      "source": "pilot"
+    }
+  ]
+}

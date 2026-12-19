@@ -1,0 +1,151 @@
+{
+  "context": {
+    "chunk": 256,
+    "engine": "vllm 0.33.0, lmcache 0.5.9, torch 2.14.0",
+    "invariant": true,
+    "kv_bytes": 1879048192,
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "phase": "transfer to unseen layout combinations",
+    "seed": 69127,
+    "selection": "1802403fcee00eeb1c1b5ec0cdaf74e16ea0f82ce3f36f7fd3750ab165424fa0",
+    "snapshot_sha256": "6b81f6bf6fc779ddfc19293f6b817c131c5bc162cef23dfe794b7d170afcdb54",
+    "table": "3d1dc62e52e2bbc8cbea800e3cd8658747c0f028520ff0e9dadf1f09fabf9c20",
+    "transfer": "3d2d3f3ac3c853510d3731036af38196add3526a7f3d82039d2e569059488027",
+    "transfer_model": "abf537b940493a32d3e6e98a68a41df65ee8af76412357b4bd9d061599fbab5e"
+  },
+  "groups": [
+    {
+      "argv": [
+        "-m",
+        "benchmark.gaps",
+        "--mode",
+        "ratio",
+        "--seed",
+        "69127",
+        "--transfer",
+        "--repeats",
+        "4",
+        "--tokens",
+        "32",
+        "--table",
+        "configs/transfer-model.json",
+        "--margin-ms",
+        "5.0"
+      ],
+      "id": "ratio",
+      "retries": 0,
+      "samples": 88,
+      "stall_s": 600,
+      "timeout_s": 3600
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.gaps",
+        "--mode",
+        "hybrid",
+        "--seed",
+        "69127",
+        "--transfer",
+        "--repeats",
+        "4",
+        "--tokens",
+        "32",
+        "--table",
+        "configs/transfer-model.json",
+        "--margin-ms",
+        "5.0"
+      ],
+      "id": "hybrid",
+      "retries": 0,
+      "samples": 88,
+      "stall_s": 600,
+      "timeout_s": 3600
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.gaps",
+        "--mode",
+        "memory",
+        "--seed",
+        "69127",
+        "--transfer",
+        "--repeats",
+        "4",
+        "--tokens",
+        "32"
+      ],
+      "id": "memory",
+      "retries": 0,
+      "samples": 88,
+      "stall_s": 600,
+      "timeout_s": 3600
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.gaps",
+        "--mode",
+        "bridge",
+        "--seed",
+        "69127",
+        "--transfer",
+        "--repeats",
+        "4",
+        "--tokens",
+        "32"
+      ],
+      "id": "bridge",
+      "retries": 0,
+      "samples": 88,
+      "stall_s": 600,
+      "timeout_s": 3600
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.gaps",
+        "--mode",
+        "cost",
+        "--seed",
+        "69127",
+        "--transfer",
+        "--repeats",
+        "4",
+        "--tokens",
+        "32",
+        "--table",
+        "configs/cost.json",
+        "--margin-ms",
+        "5.0"
+      ],
+      "id": "cost",
+      "retries": 0,
+      "samples": 88,
+      "stall_s": 600,
+      "timeout_s": 3600
+    },
+    {
+      "argv": [
+        "-m",
+        "benchmark.gaps",
+        "--mode",
+        "full",
+        "--seed",
+        "69127",
+        "--transfer",
+        "--repeats",
+        "4",
+        "--tokens",
+        "32"
+      ],
+      "id": "full",
+      "retries": 0,
+      "samples": 88,
+      "stall_s": 600,
+      "timeout_s": 3600
+    }
+  ],
+  "min_free_gib": 75
+}

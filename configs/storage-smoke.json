@@ -1,0 +1,56 @@
+{
+  "context": {
+    "batch_tokens": 512,
+    "boundaries": "One adapter task can include many objects. Collect submission and completion by task. Device statistics bracket the call and include all IO on that disk. Keep unmatched volume visible.",
+    "chunk": 256,
+    "chunk_bytes": 14680064,
+    "default_read_bytes": 1610612736,
+    "eager": false,
+    "engine": "vllm 0.33.0, lmcache 0.5.9, torch 2.14.0",
+    "experiment": "read-depth-v1",
+    "invariant": true,
+    "kv_bytes": 4294967296,
+    "l1_gib": 4,
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "module": "1d7eb784f8d3d7624d34a170b7219d08b1fd8ea8f7238ec4f14dcd3d0c269871",
+    "phase": "storage-smoke",
+    "primary": "Pooled P95 TTFT for 2-4 blocks. Consider a separate service trial only when the same cap gives a ratio <=0.90 vs C, a pooled mean ratio <=1.05, P95 ratios <=1.10 for both 8 and 16, and smaller 2-4 P95 on at least 3 of 4 seeds. Choose smallest qualifying primary ratio then fewer bytes. Never change the default on these data.",
+    "question": "Can byte-limited native reads lower the tail without losing mean or long-prefix performance?",
+    "read_cells": {
+      "C": 0,
+      "D": 0,
+      "one": 1,
+      "two": 2
+    },
+    "read_workers": 256,
+    "sample": "Within each seed randomize lengths in matched rounds. 24 observations each for 2,3,4 blocks; 8 each for 1,8,16. Smoke: one of each. One generated token. Retain every tail.",
+    "setup": "C, one and two use the same full-prefix policy and direct IO. Only vary read_max_bytes_in_flight. D forces a cold recomputation. The last 32 input tokens are new in every case.",
+    "snapshot_sha256": "6b81f6bf6fc779ddfc19293f6b817c131c5bc162cef23dfe794b7d170afcdb54",
+    "source": "d11652fdac31bae90fa1b5b0159ccb1a8d53dd6f604d1cfdf0cecbe76d703461",
+    "warm": [
+      2,
+      3,
+      4
+    ]
+  },
+  "groups": [
+    {
+      "argv": [
+        "-m",
+        "benchmark.depth",
+        "--stage",
+        "storage-smoke",
+        "--seed",
+        "261011",
+        "--arm",
+        "one"
+      ],
+      "id": "one-261011",
+      "retries": 0,
+      "samples": 6,
+      "stall_s": 990,
+      "timeout_s": 2400
+    }
+  ],
+  "min_free_gib": 65
+}

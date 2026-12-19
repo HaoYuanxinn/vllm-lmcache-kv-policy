@@ -1,0 +1,39 @@
+{
+  "basis": "只按事先列出的批次验收。独立超时恢复诊断不进入常规完成数，诊断不得替代原服务试验。",
+  "deferred": {
+    "repeat-api": "原接口四窗反序重跑。保留首轮原判定，用四个新窗口检查准入，不外推复测稳定性。",
+    "repeat-chat": "原对话四窗反序重跑。改在入选的两个高负载窗口做配对计时，避免再跑整轮。",
+    "storage-tail": "在途读取上限的事后 200 ms 长尾假设。原始 P95 改善未达到 10%，本轮不再展开。"
+  },
+  "diagnostic": "transport-trial.json",
+  "measured": [
+    "gap-fit",
+    "gap-check",
+    "delivery-smoke",
+    "delivery-cost",
+    "quantum-smoke",
+    "quantum-grid",
+    "public-capacity",
+    "public-pilot",
+    "public-chat",
+    "public-api",
+    "link-smoke",
+    "link-grid",
+    "storage-smoke",
+    "storage-grid",
+    "pulse-smoke",
+    "pulse-grid",
+    "contention-smoke",
+    "contention-grid",
+    "logs-smoke",
+    "logs-grid",
+    "logs-check",
+    "resource-check",
+    "active-smoke",
+    "active-chat",
+    "active-api",
+    "poll-smoke",
+    "poll-clock"
+  ],
+  "schema": 1
+}

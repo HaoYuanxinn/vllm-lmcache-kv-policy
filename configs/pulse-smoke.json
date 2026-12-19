@@ -1,0 +1,68 @@
+{
+  "context": {
+    "approach": "Fixed C only, dual observers in both modes. Add timers, GC callbacks and state sampling together to timer mode. Temporary timer observations use tmpfs. No policy selection or change in garbage collection.",
+    "batch_tokens": 512,
+    "chunk": 256,
+    "disk_direct": true,
+    "eager": false,
+    "engine": "vllm 0.33.0, lmcache 0.5.9, torch 2.14.0",
+    "experiment": "pulse-v1",
+    "invariant": true,
+    "kv_bytes": 4294967296,
+    "l1_gib": 4,
+    "limits": "Timer brackets include callback work and scheduling uncertainty. The state sampler shares the client process. D samples and runqueue fields are observations, not proof about hardware. Compare same-seed measurement shifts and report every seed.",
+    "min_overlap_ns": 20000000,
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "period_ns": 10000000,
+    "phase": "Loop timer diagnosis",
+    "poll_ns": 5000000,
+    "precursor": "05e807b3dbb6bc70fb5ad480739b7371c7c1207ea58d4d9dd9561e16948b2c27",
+    "primary": "Group >100 ms inter-event client gaps sorted by start while all share positive time. Report episodes with >=20ms overlap of their common interval and a single late timer (>10ms after previous observation), by process. Compare to +1s (-1s if needed), without wrapping. Count excluded controls.",
+    "profile": "branches",
+    "protocol_source": "994aaaccd7c182a7e4af8e8e20189f4b234aca6f05c20dbc35ec591f2d33f69c",
+    "shift_ns": 1000000000,
+    "slo": {
+      "tpot_ms": 45,
+      "ttft_ms": 1150
+    },
+    "snapshot_sha256": "6b81f6bf6fc779ddfc19293f6b817c131c5bc162cef23dfe794b7d170afcdb54",
+    "stage": "pulse-smoke",
+    "warm_documents": 64,
+    "workload": "boundary-v1"
+  },
+  "groups": [
+    {
+      "argv": [
+        "-m",
+        "benchmark.mixed",
+        "--arm",
+        "C",
+        "--seed",
+        "271027",
+        "--count",
+        "96",
+        "--gpu-bytes",
+        "4294967296",
+        "--l1-gib",
+        "4",
+        "--rate",
+        "2.032",
+        "--profile",
+        "branches",
+        "--progress-mode",
+        "worker",
+        "--batch-tokens",
+        "512",
+        "--delivery",
+        "dual",
+        "--pulse"
+      ],
+      "id": "C-timer-271027",
+      "retries": 0,
+      "samples": 96,
+      "stall_s": 960,
+      "timeout_s": 2400
+    }
+  ],
+  "min_free_gib": 65
+}

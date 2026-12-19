@@ -1,0 +1,32 @@
+{
+  "context": {
+    "chunk": 256,
+    "disk_direct": false,
+    "eager": false,
+    "engine": "vllm 0.33.0, lmcache 0.5.9, torch 2.14.0",
+    "gpu_devices": [
+      0,
+      1
+    ],
+    "invariant": true,
+    "kv_bytes": 4294967296,
+    "l1_gib": 8,
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "phase": "dual instance L1 reuse and competition",
+    "snapshot_sha256": "6b81f6bf6fc779ddfc19293f6b817c131c5bc162cef23dfe794b7d170afcdb54"
+  },
+  "groups": [
+    {
+      "argv": [
+        "-m",
+        "benchmark.dual"
+      ],
+      "id": "pair",
+      "retries": 0,
+      "samples": 34,
+      "stall_s": 1500,
+      "timeout_s": 2200
+    }
+  ],
+  "min_free_gib": 65
+}
