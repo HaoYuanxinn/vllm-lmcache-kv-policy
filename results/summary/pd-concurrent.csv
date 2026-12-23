@@ -1,0 +1,4 @@
+arm,qa,background,enabled,overlap_pairs,decode_graph,ttft_p50_ms,ttft_p95_ms,itl_p99_ms,bg_itl_p99_ms,strict_slo,requests,qa_slo,bg_slo,handoff_p50_ms,handoff_p95_ms,transfer_mean_ms,store_mean_bytes,load_mean_bytes,f1,qa_ttft_pass,first_gap_p50_ms,first_gap_p95_ms,first_gap_over_50_ms
+dp,64,256,64,32,True,441.2067,672.7918,59.5174,61.7625,67,320,63,4,,,,,,62.8787,64,7.967,11.571,0
+pd,64,256,0,32,True,1260.2732,2119.1824,24.6764,23.8995,256,320,0,256,99.678,117.1808,49.7225,251465728,246120448,63.3247,32,167.467,183.273,64
+pd-blend,64,256,64,32,True,625.5321,1052.6215,24.3876,24.1644,256,320,0,256,131.0244,198.909,52.1907,251465728,246120448,66.093,64,192.022,264.359,64
