@@ -1,0 +1,4 @@
+arm,n,enabled,fallback,ttft_p50_ms,ttft_p95_ms,itl_p99_ms,bg_itl_p99_ms,slo,requests,qa_slo,f1,enabled_f1,overlap,decode_graph,merged,mixed_steps,skipped_pct
+full,64,0,0,943.3002,1472.8588,67.8755,68.1328,192,192,64,60.9965,,64,True,0,0,0.0
+whole,64,64,0,433.5097,713.9325,141.295,302.8759,192,192,64,65.1703,65.1703,64,True,12,64,68.8793
+joint,64,64,0,444.6425,700.2953,64.0085,65.6131,192,192,64,61.3683,61.3683,64,True,0,538,68.7979
