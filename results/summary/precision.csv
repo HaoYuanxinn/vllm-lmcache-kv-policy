@@ -1,0 +1,6 @@
+kv_dtype,bf16_layer0_only,backend,gpu_kv_tokens,disk_bytes_per_256,hotpot_n,fresh_f1_pct,restored_f1_pct,l2_questions,mooncake_n,arrival_rps,ttft_p95_ms,itl_p99_ms,slo_pass_count,met_95pct,l2_requests,merged_sse_requests
+bfloat16,0,FLASH_ATTN,74896,14680064,64,67.3389,67.3389,64,512,1.50000,6161.597,87.033,202,0,36,46
+fp8_e4m3,1,FLASHINFER,144608,7602176,64,66.2495,63.9659,64,512,1.50000,1827.585,68.989,415,0,30,14
+fp8_e4m3,0,FLASHINFER,149792,7340032,64,8.8784,10.3922,64,64,1.44107,1658.526,69.649,53,0,0,0
+int4_per_token_head,0,TRITON_ATTN,281968,3899392,64,0.4976,0.1116,64,64,1.44107,6336.870,116.904,16,0,0,0
+int4_per_token_head,1,TRITON_ATTN,256576,4284416,64,50.9502,50.6486,64,,,,,,,,

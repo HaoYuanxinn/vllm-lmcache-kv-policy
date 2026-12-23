@@ -109,9 +109,10 @@ class HTTPStatusError(RuntimeError):
 
 
 class Client:
-    def __init__(self, port=8000, timeout=150):
+    def __init__(self, port=8000, timeout=150, max_model_len=9216):
         self.root = f"http://127.0.0.1:{int(port)}"
         self.timeout = timeout
+        self.max_model_len = max_model_len
 
     async def __aenter__(self):
         import aiohttp
@@ -141,7 +142,7 @@ class Client:
         record_events=False,
         progress=None,
     ):
-        if not ids or count < 1 or len(ids) + count > 9216:
+        if not ids or count < 1 or len(ids) + count > self.max_model_len:
             raise ValueError("Invalid model length")
         body = dict(
             model="qwen-kvlab",

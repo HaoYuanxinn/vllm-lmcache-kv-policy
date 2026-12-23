@@ -76,10 +76,12 @@ class StackConfig:
             },
         }
 
-    def vllm(self, model, *, max_num_batched_tokens=2048):
+    def vllm(self, model, *, max_num_batched_tokens=2048, kv_dtype="auto",
+             max_model_len=9216, max_num_seqs=8, chunked=True):
         # Historical StackConfig records are compared by exact dataclass field set.
         # Experiments that vary this value serialize the budget in a subclass.
-        if type(max_num_batched_tokens) is not int or not 8 <= max_num_batched_tokens <= 9216:
+        limit = 9216 if chunked else max_model_len
+        if type(max_num_batched_tokens) is not int or not 8 <= max_num_batched_tokens <= limit:
             raise ValueError("Batch token budget outside supported range")
         args = [
             str(Path(sys.executable).with_name("vllm")),
@@ -94,12 +96,12 @@ class StackConfig:
             "--dtype",
             "bfloat16",
             "--kv-cache-dtype",
-            "auto",
+            kv_dtype,
             "--max-model-len",
-            "9216",
+            str(max_model_len),
             "--max-num-seqs",
-            "8",
-            "--enable-chunked-prefill",
+            str(max_num_seqs),
+            "--enable-chunked-prefill" if chunked else "--no-enable-chunked-prefill",
             "--max-num-batched-tokens",
             str(max_num_batched_tokens),
             "--enable-prefix-caching",
