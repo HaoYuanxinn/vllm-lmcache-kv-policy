@@ -1,8 +1,8 @@
 import unittest
 from pathlib import Path
 
-from profiling.evidence import raw
 from profiling.admission_split import MS, covered, jobs, pool, split
+from profiling.evidence import raw
 
 
 class TestAdmissionSplit(unittest.TestCase):

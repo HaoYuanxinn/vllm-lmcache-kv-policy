@@ -9,8 +9,7 @@ from collections import defaultdict
 
 from ops.batch import read
 from profiling.admission_plan import API, CHAT, SMOKE
-from profiling.evidence import raw
-from profiling.evidence import RID
+from profiling.evidence import RID, raw
 from profiling.figures import BLUE, INK, MUTED, ORANGE, SVG, TEAL
 from profiling.refinement_figures import records, save
 from profiling.stats import write_csv

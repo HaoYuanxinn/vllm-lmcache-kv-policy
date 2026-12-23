@@ -312,7 +312,7 @@ def budget_frontier(rows, n, out):
         chart.text(left - 13, y + 5, f"{i * step:g}", 14, MUTED, "end")
     chart.text((left + right) / 2, base + 55, "首响 P95 · ms", 15, INK, "middle", 600)
     frontier = sorted((r for r in rows if r["frontier"]), key=lambda r: r["ttft"])
-    for a, b in zip(frontier, frontier[1:]):
+    for a, b in zip(frontier, frontier[1:], strict=False):
         chart.line(*pos(a), *pos(b), ORANGE, 2)
 
     chart.line(735, 133, 735, 570)

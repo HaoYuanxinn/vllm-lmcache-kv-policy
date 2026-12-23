@@ -13,6 +13,73 @@ from time import monotonic_ns
 from profiling.evidence import RID
 
 
+class StepClock:
+    """Measure the engine's completion cadence only while work is outstanding."""
+
+    def __init__(self):
+        self.pending = {}
+        self.last_end = 0
+
+    def issued(self, engine, output):
+        if not output.total_num_scheduled_tokens:
+            return
+        decode, context, prefix = 0, 0, 0
+        for rid, n in output.num_scheduled_tokens.items():
+            req = engine.requests.get(rid)
+            if req is not None and n == 1 and req.num_computed_tokens > req.num_prompt_tokens:
+                decode += 1
+                context += req.num_computed_tokens
+            elif req is not None:
+                # vLLM has advanced the positions at this point.
+                prefix += n * max(0, req.num_computed_tokens - n)
+        total = output.total_num_scheduled_tokens
+        self.pending[id(output)] = (monotonic_ns(), total, decode, context, prefix / max(1, total - decode))
+
+    def completed(self, output):
+        sample = self.pending.pop(id(output), None)
+        if sample is None:
+            return None
+        now = monotonic_ns()
+        issued, total, decode, context, prefix = sample
+        # With async execution the previous batch may finish after this one
+        # was scheduled. Neither its overlap nor an idle gap belongs to this step.
+        elapsed = now - max(issued, self.last_end)
+        self.last_end = now
+        return total, decode, context, elapsed / 1e6, prefix
+
+
+class TimingObserver:
+    """No change to the native admission, queue order or token allocation."""
+
+    def schedule(self, *args, **kwargs):
+        output = super().schedule(*args, **kwargs)
+        self.clock.issued(self, output)
+        return output
+
+    def update_from_output(self, scheduler_output, model_runner_output):
+        sample = self.clock.completed(scheduler_output)
+        if sample is not None:
+            self.samples.write("%d,%d,%d,%.4f\n" % sample[:4])
+        return super().update_from_output(scheduler_output, model_runner_output)
+
+
+class StaticTiming:
+    def __new__(cls, *, vllm_config, **kwargs):
+        if vllm_config.scheduler_config.async_scheduling:
+            from vllm.v1.core.sched.async_scheduler import AsyncScheduler as Base
+        else:
+            from vllm.v1.core.sched.scheduler import Scheduler as Base
+
+        class Timed(TimingObserver, Base):
+            pass
+
+        engine = Timed(vllm_config=vllm_config, **kwargs)
+        engine.clock = StepClock()
+        engine.samples = open(os.environ["KVLAB_STEP_SAMPLES"], "x", encoding="ascii")
+        engine.samples.write("total,decode,context,ms\n")
+        return engine
+
+
 def assignment(output):
     tokens = {}
     for req, count in output.num_scheduled_tokens.items():
